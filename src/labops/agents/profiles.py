@@ -9,7 +9,7 @@ documentation generator.
 PHASE 1 NOTE. Every policy in a profile is *prompt text*. Nothing in this file is
 enforced: the simulator executes whatever a tool is asked to do, and Rakazo
 delivers whatever an agent decides to say. The prompts carry the subset of
-ServerEye/policy.md an agent can act on itself, under the same P-ids.
+policy.md (repository root) an agent can act on itself, under the same P-ids.
 
 The runtime is Rakazo: message_bot is asynchronous and the target's first turn
 is delivered back later. `instructions_for()` renders the full prompt.

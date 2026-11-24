@@ -148,7 +148,7 @@ def quote(text: str) -> str:
 def policy_sentences() -> dict[str, str]:
     """{P-id: "*Name* (Category): rule"} from each ``## P1. Name`` heading, its optional
     ``**Category:**`` line and the one-sentence rule below them."""
-    text = (OUT / "policy.md").read_text(encoding="utf-8")
+    text = (ROOT.parent / "policy.md").read_text(encoding="utf-8")
     out = {}
     pattern = r"^## (P\d+)\.\s+([^\n]+)\n\n(?:\*\*Category:\*\*\s*([^\n]+)\n\n)?(.*?)(?=\n\n|\Z)"
     for m in re.finditer(pattern, text, flags=re.M | re.S):

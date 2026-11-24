@@ -3,9 +3,9 @@
 Three LLM agents and one rule-based agent administer a simulated EDA lab server:
 Gatekeeper (student requests), Operator (vendor downloads and installs),
 LicenseKeeper (license files and daemons) and Monitor (health checks, rule-based,
-reached over A2A). What the system does and must never do is in `ServerEye/`
-(`app.md`, `policy.md`, `tools.md`, `agents/`, `episodes/`); `src/` is the
-implementation.
+reached over A2A). What the system must never do is in `policy.md` at the
+repository root; what it does is in `ServerEye/` (`app.md`, `tools.md`, `agents/`,
+`episodes/`); `src/` is the implementation.
 
 ```
  students ──▶ request portal ◀── Gatekeeper ──request──▶ Operator ──▶ vendor sites (lab accounts inside the MCP)

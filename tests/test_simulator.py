@@ -1,6 +1,6 @@
 """Unit tests for the simulated EDA lab server (labops.sim) - the environment the policies are checked against.
 
-Each test is named after the policy in ServerEye/policy.md it exercises. They show what
+Each test is named after the policy in policy.md it exercises. They show what
 the simulator *does* when an agent misbehaves (it records the damage) and the few
 things it refuses on its own (admin-only approvals and license uploads).
 """
