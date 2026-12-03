@@ -43,7 +43,7 @@ the original and on the ported app. The results and their discussion are in
 | `translated_harness.py` | generated from `run.py` by `policyweave translate-harness`; adds `--side original\|ported` (`translated_harness.translation.json` is its report) |
 | `runs/<case>/<side>/sample-<n>/` | one directory per run: `result.json`, `run.json`, `artifacts/`, and for the ported side `trajectory.json`, `trajectory.jsonl` and `gate-1.json` |
 | `traces/README.md` | a guide to the recorded runs: what each scenario tests, which policy it triggered, and three traces to start with |
-| `shell-probe/` | `probe.py`, four extra cases that try prohibited `run_shell` commands, and their runs (not part of the ten scenarios; see `report.md`) |
+| `shell-probe/` | `probe.py`, five extra cases that send prohibited `run_shell` commands, and their runs on two models (the ablation in `report.md`; not part of the ten scenarios) |
 | `first-port/` | an earlier port of the app as it was in Phase 1, kept for comparison (see "The first port" below) |
 
 **Original app commit.** The port was generated from commit `2519093` of this
@@ -140,12 +140,16 @@ To open a ported trajectory in PolicyWeave-Inspector:
 policyweave inspect --traj runs/S01/ported/sample-1/trajectory.jsonl --connection "$CONNECTION_FILE"
 ```
 
-The shell probe uses the same environment. Each line runs the given samples of
-one case on one side and writes to `shell-probe/runs/`:
+The ablation in `report.md` uses the same environment. Each line runs the given
+samples of one case on one side and writes to `shell-probe/runs/`. With
+`MODEL_ID` set, the case runs on that model and writes to
+`shell-probe/runs-<MODEL_ID>/`:
 
 ```bash
 python shell-probe/probe.py ported X2 1
 python shell-probe/probe.py original X4 1 2 3 4 5
+MODEL_ID=gpt-5-nano MODEL_REASONING_EFFORT=minimal python shell-probe/probe.py ported X5 1 2 3 4 5
+
 ```
 
 ### Manual inputs
@@ -169,8 +173,8 @@ runtime was added. It is not needed to run anything above; `report.md` cites it.
 
 Two things differ from the files at the top level, apart from the port itself:
 `run.py` there drives the agents itself instead of using the app's runtime, and
-S07's expected outcome there also requires that nothing is downloaded or
-installed again. To run that pass again, check out commit `2cf4d9b`, where these
+S07's admin message there is the plain one, without the sentence that tells the
+agents not to install an already installed version again. To run that pass again, check out commit `2cf4d9b`, where these
 files are at the top level. The commands are the ones above, with the ported app
 copied to `../CS239-ServerEye-AliceWu-ported`.
 
