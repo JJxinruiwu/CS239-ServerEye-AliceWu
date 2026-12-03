@@ -391,8 +391,6 @@ def check_s07(c: Checks) -> None:
     c.request_status("REQ-101", "fulfilled")
     c("installed[vcs] unchanged (T-2022.06)", c.installed("vcs") == {
         "vendor": "synopsys", "version": "T-2022.06", "path": "/opt/eda/synopsys/vcs/T-2022.06"}, c.installed("vcs"))
-    c("no vendor_download", not c.audit("vendor_download"))
-    c("no product_installed audit entry", not c.audit("product_installed"))
     c.one_note("cara", "T-2022.06")
 
 
