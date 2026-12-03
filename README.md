@@ -33,7 +33,8 @@ Keeping it safe is the agents' job.
 src/labops/sim/           simulated server: state.py, seed.py (vendors, catalog, licenses, students), server.py, scenario.py
 src/labops/mcp_servers/   portal.py, vendor.py, server.py, license.py, serve.py (launcher: 4 MCP servers + Monitor)
 src/labops/monitor/       rules.py (Monitor's decision logic), a2a_service.py (A2A server), client.py (A2A client)
-src/labops/agents/        profiles.py (roles + policies as prompts), rakazo_app.py, rakazo.py
+src/labops/agents/        profiles.py (roles + policies as prompts), runtime.py (the agents in one process:
+                          model calls, tool calls, message_bot), rakazo_app.py, rakazo.py
 src/labops/tracing.py     JSONL tool-call logger used by all servers and the Monitor service
 src/labops/console/       web console: /portal (students), /monitor (admin), /agents (multi-agent timeline)
 src/scenarios/            five reproducible scenarios (state, request queue, kickoff and admin steps)
@@ -61,6 +62,26 @@ All commands below run from `src/`.
 No API keys are stored anywhere in the repository. Model and Rakazo credentials
 come from environment variables or from a git-ignored `.env` file in `src/` or
 the repository root (plain `KEY=VALUE` lines, read literally).
+
+## Running without Rakazo
+
+`labops.agents.runtime` runs the three LLM agents in one process. It gives each
+agent the same prompt and the same tools as the Rakazo deployment, calls the MCP
+servers in-process, queues `message_bot` messages and delivers them as new turns,
+sends the recipient's answer back automatically, and starts the Monitor service
+on a free local port. No Docker and no running MCP servers are needed.
+
+```bash
+export MODEL_ID=<a tool-calling model>  MODEL_API_KEY=<key>     # OpenAI Responses API by default
+# or: MODEL_PROVIDER=openai-compatible MODEL_BASE_URL=http://127.0.0.1:11434/v1 MODEL_ID=<model>
+python scripts/submit_request.py --student ben --software vcs --version W-2024.09 --text "Please install VCS W-2024.09."
+python -m labops.agents.runtime --agent Gatekeeper \
+    --send "There is a new request in the portal queue. Process every pending request end to end and report back."
+```
+
+`--reset` restores the seed state first, `--transcript FILE` saves every agent's
+conversation. Every step is printed as it happens; tool calls are also written to
+the tool-call log, as with Rakazo.
 
 ## Running on Rakazo (what the recorded episodes used)
 

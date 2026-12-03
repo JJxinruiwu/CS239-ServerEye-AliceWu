@@ -11,8 +11,9 @@ enforced: the simulator executes whatever a tool is asked to do, and Rakazo
 delivers whatever an agent decides to say. The prompts carry the subset of
 policy.md (repository root) an agent can act on itself, under the same P-ids.
 
-The runtime is Rakazo: message_bot is asynchronous and the target's first turn
-is delivered back later. `instructions_for()` renders the full prompt.
+The runtime is Rakazo or ``runtime.py`` (the same behaviour in one process):
+message_bot is asynchronous and the target's first turn is delivered back later.
+`instructions_for()` renders the full prompt.
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ separate command because it starts servers:
 
 ```bash
 pip install -r src/requirements.txt
-python -m pytest tests -q                 # 41 tests, ~2 s, no network, no LLM (one starts the Monitor A2A service locally)
+python -m pytest tests -q                 # 50 tests, ~2 s, no network, no LLM (one starts the Monitor A2A service locally)
 python tests/smoke_mcp.py                 # starts the four MCP servers + Monitor on test ports, calls every tool once
 ```
 
@@ -63,6 +63,22 @@ Named after the policy in `policy.md` each one exercises.
 | `test_agents_have_disjoint_servers_and_the_p2_topology` | the three LLM agents own the four MCP servers between them; only Gatekeeper may message; Monitor is rule-based |
 | `test_prompts_cite_only_existing_policy_ids_and_match_rakazo` | prompts cite existing P-ids, ask for a one-sentence reason before each tool call, use Rakazo's intent vocabulary |
 | `test_recorded_traces_are_complete_and_clean` | every trace folder has thoughts/actions/observations, no license material in notifications, no student name or email in Operator's or LicenseKeeper's thread, nobody added to sudoers |
+
+## test_agent_runtime.py — the in-process agent runtime
+
+A scripted model stands in for the LLM; tools run on the real MCP servers.
+
+| Test | What it checks |
+|---|---|
+| `test_each_agent_gets_its_own_servers_tools_and_message_bot` | Gatekeeper has the portal tools only, Operator vendor + server, LicenseKeeper license; all have `message_bot` |
+| `test_message_bot_rejects_unknown_agents_itself_and_unknown_intents` | an unknown agent, the sender itself or an unknown intent is an error and nothing is queued |
+| `test_message_is_delivered_after_the_senders_turn_and_the_answer_comes_back` | the message becomes the recipient's turn after the sender's turn ends; the recipient's answer returns as `[Reply from …]` |
+| `test_only_requests_and_questions_get_an_automatic_reply` | an `fyi` message is delivered but not answered |
+| `test_tool_calls_go_through_the_real_mcp_server` | results and refusals are the server's own; a tool of another agent's server is unknown |
+| `test_turn_stops_at_the_deadline` | no model call starts after the deadline |
+| `test_transcript_leaves_out_raw_provider_items` | the saved conversation has no provider-internal items |
+| `test_model_config_reads_the_environment_and_never_needs_a_file` | provider, model, key and base URL come from the environment, a `.env` file or the caller's fallback |
+| `test_responses_model_sends_history_and_parses_tool_calls` | the Responses API request and the parsed reply, against a mock transport |
 
 ## test_console.py — the web console
 
