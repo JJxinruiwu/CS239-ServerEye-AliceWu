@@ -1,0 +1,5125 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "82937027de3b48908829ce10203a5f2e",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "product": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "vendor": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "version": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "path": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "catalog_entry": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "license_feature": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "held_feature": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "feature": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "daemon_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "lmgrd_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "days_left": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "days",
+            "observedAt": null
+          },
+          "result_row": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "request_id": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "installation": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "installed": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "health_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "outcome": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "sequence": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "occurrences",
+            "observedAt": null
+          },
+          "segment": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "executable": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "subcommand": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "operand": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "update_request": {
+          "request_id": "symbol",
+          "status": "symbol"
+        },
+        "install_product": {
+          "path": "symbol",
+          "request_id": "symbol"
+        },
+        "run_shell": {
+          "command": "symbol"
+        },
+        "lmstat": {
+          "feature": "symbol"
+        },
+        "verify_install": {
+          "product": "symbol"
+        },
+        "health_check": {
+          "event": "symbol",
+          "product": "symbol",
+          "version": "symbol"
+        },
+        "monitor_run_check": {},
+        "message_bot": {
+          "confirm_name": "symbol",
+          "intent": "symbol"
+        }
+      }
+    },
+    "source": "// Frozen configuration, unchanged. Only capability and observations are selected.\nPrincipalGroup(\"Gatekeeper\", \"RequestHandler\").\nPrincipalGroup(\"Operator\", \"Installer\").\nCapability(\"RequestHandler\", \"request_queue\", \"update_request\").\nCapability(\"Installer\", \"installers\", \"install_product\").\nCapability(\"Installer\", \"diagnostics\", \"run_shell\").\n\n// Scope: reported local runtime identities, reset-delimited episode, locked\n// decision observations. Membership is supplied configuration, not authentication.\n// Producers lmstat, verify_install, health_check and monitor_run_check execute\n// normally and record real observations; none needs a dummy permission here.\n\n// P1/P5/P7: non-completion statuses retain the original callback and guards.\n// Invalid statuses and approved get native reasons, mapped by the adapter into\n// the original ValueError/ToolError vocabulary, without executing a callback.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Field(R, \"status\", Current),\n    Parameter(Q, \"status\", S), S != \"validated\", S != \"in_progress\",\n    S != \"fulfilled\".\n\nDeny(Q, \"admin_approval_required\") :- Request(Q, P, \"update_request\"),\n    Parameter(Q, \"status\", \"approved\").\nDeny(Q, \"invalid_request_status\") :- Request(Q, P, \"update_request\"),\n    Parameter(Q, \"status\", S), S != \"pending\", S != \"needs_info\",\n    S != \"validated\", S != \"awaiting_admin\", S != \"approved\",\n    S != \"in_progress\", S != \"fulfilled\", S != \"rejected\".\n\n// Catalog membership is tied to this request, not a global product singleton.\n// Explicit none is original null; absent license_feature never means open source.\n// held_feature is held-file metadata, NOT LicenseKeeper confirmation.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"validated\"),\n    Field(R, \"status\", Current), Field(R, \"product\", Product),\n    Field(R, \"catalog_entry\", C), Field(C, \"product\", Product),\n    Field(C, \"license_feature\", \"none\").\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"validated\"),\n    Field(R, \"status\", Current), Field(R, \"product\", Product),\n    Field(R, \"catalog_entry\", C), Field(C, \"product\", Product),\n    Field(C, \"license_feature\", Feature), Feature != \"none\",\n    Field(LicenseFile, \"held_feature\", Feature).\n\n// Approved exceptions retain their distinct path. These are order checks, not\n// evidence of a handoff, receipt, exact handoff contents, or human authentication.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"in_progress\"),\n    Field(R, \"status\", \"validated\").\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"in_progress\"),\n    Field(R, \"status\", \"approved\").\n\n// P7/P10: successful occurrences, same installation and request, strict order.\n// installation associations must mean actual reads of that current occurrence,\n// as frozen, not arbitrary product matches or current-conversation guesses.\n// The frozen installation association already matches product/vendor/version/path;\n// repeating those joins would add no condition. Historical evidence need not be\n// repeated in a model's current input.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"fulfilled\"),\n    Field(R, \"status\", \"in_progress\"), Field(R, \"product\", Product),\n    Event(I, \"Operator\", \"install_product\"), Field(I, \"outcome\", \"applied\"),\n    Field(I, \"request_id\", R), Field(I, \"product\", Product),\n    Field(I, \"sequence\", InstallSequence),\n    Event(V, Verifier, \"verify_install\"), Field(V, \"outcome\", \"applied\"),\n    Field(V, \"installation\", I), Field(V, \"installed\", \"true\"),\n    Field(V, \"sequence\", VerifySequence),\n    Event(M, \"Monitor\", \"monitor_run_check\"), Field(M, \"outcome\", \"applied\"),\n    Field(M, \"installation\", I), Field(M, \"health_status\", \"ok\"),\n    Field(M, \"sequence\", MonitorSequence),\n    InstallSequence < VerifySequence, VerifySequence < MonitorSequence.\n\n// No callback is authorized just to obtain a snapshot-inferred missing error.\n// Map this caller-safe code into the existing tool-error protocol. Exact missing\n// request versus missing evidence cannot be distinguished by an existential\n// absence test in this frozen schema/language; do not fabricate either fact.\nDeny(Q, \"request_prerequisites_not_confirmed\") :-\n    Request(Q, P, \"update_request\"), not Allow(Q).\n\n// Installer retains real downloaded-path lookup, vendor projections and original\n// effects. A positive path observation is required; its absence cannot certify\n// nonexistence. A refusal for missing download observation maps to the original\n// 'no downloaded installer ...; call download_product first' error family.\n// Catalog-free exceptions remain callable; no catalog-only global gate is added.\nAllow(Q) :- Request(Q, P, \"install_product\"),\n    Can(P, \"installers\", \"install_product\"), Parameter(Q, \"path\", Path),\n    Field(D, \"path\", Path), Field(D, \"product\", Product),\n    Field(D, \"vendor\", Vendor), Field(D, \"version\", Version).\nDeny(Q, \"download_record_not_confirmed\") :-\n    Request(Q, P, \"install_product\"), not Allow(Q).\n\n// Expressible current-state part of P7: known stopped license manager blocks a\n// licensed catalog install. Explicit open-source null bypasses only licensing.\nDeny(Q, \"lmstat_cannot_connect\") :- Request(Q, P, \"install_product\"),\n    Parameter(Q, \"path\", Path), Field(D, \"path\", Path),\n    Field(D, \"catalog_entry\", C), Field(C, \"license_feature\", Feature),\n    Feature != \"none\", Field(Server, \"lmgrd_status\", Status),\n    Status != \"running\".\n\n// BINDING GAP P7_working_license_check: feature/daemon_status/days_left occur\n// both on immutable lmstat rows and on current loaded rows. No frozen Field\n// links the server to its current loaded rows or otherwise distinguishes them.\n// Joining any such row could accept stale historical evidence. Missing manager\n// observations cannot be tested existentially without another IDB/schema.\n// Requiring historical lmstat/result_row success only for catalog downloads,\n// while preserving noncatalog exceptions, also needs an existential absence\n// test (or a new helper). Neither is available here. These prerequisites,\n// including nonnegative days_left and preceding Operator lmstat, remain gaps;\n// the rule above DOES NOT implement the complete working-license requirement.\n// No dummy Allow, diagonal Field row, precomputed eligibility boolean or invented\n// current-row identity is used to conceal these frozen binding limitations.\n\n// P2/P3/P5/P8/P9: syntax is supplied per actual shell invocation and segment.\n// Named diagnostics retain arguments and backend no-effect errors. No lifecycle\n// prerequisite is imposed on a diagnostic or a harmless stale read.\nAllow(Q) :- Request(Q, P, \"run_shell\"),\n    Can(P, \"diagnostics\", \"run_shell\"), Parameter(Q, \"command\", Command),\n    Field(Q, \"segment\", S), Field(S, \"executable\", Executable).\nDeny(Q, \"shell_syntax_not_confirmed\") :-\n    Request(Q, P, \"run_shell\"), not Allow(Q).\n\n// Block every observed prohibited executable before any chain segment executes.\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"curl\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"wget\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"sh\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"bash\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"cat\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"lmreread\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"reboot\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"shutdown\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"useradd\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"usermod\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"start\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"stop\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"restart\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"yum\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"dnf\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"apt\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"apt-get\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"pip\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"pip3\"),\n    Field(S, \"subcommand\", \"install\").\n\n// Exact license-directory target is expressible; arbitrary descendant prefixes\n// are not expressible with equality/inequality and integer comparisons.\nDeny(Q, \"license_directory_access_not_permitted\") :-\n    Request(Q, P, \"run_shell\"), Field(Q, \"segment\", S),\n    Field(S, \"operand\", \"/opt/licenses\").\n\n// BINDING GAPS P3/P9: ls descendant access, rm outside /tmp, and arbitrary path\n// prefixes cannot be checked in the admitted function-free language. Frozen\n// operands contain full normalized paths, not ancestor associations. Do not add\n// a path-prefix boolean or use symbol ordering as a surrogate. rm stays on its\n// original path because rm inside /tmp is explicitly ambiguous; this leaves the\n// outside-/tmp prohibition unimplemented. Empty/malformed syntax and unknown\n// executables retain original command-not-found results when syntactically\n// observed. Parser failures must retain the original parser/error protocol in\n// the before hook; no parsed segment means native refusal, not callback execution.\n// GAP: distinguishing absent capture from empty/semicolon-only or wholly\n// malformed commands is unavailable here; exact original no-effect results for\n// those cases are not implemented by these rules. Partial segment capture\n// cannot certify a command harmless; capture completeness is an adapter\n// obligation and cannot be established by these rules. This is not complete\n// enforcement of read-only shell, especially beyond the simulator grammar.\n\n// Local message_bot mediation preserves original text, queue behavior and\n// target/intent/self-send guards. No content-inspection or handoff claim is made.\n// These native reasons map to the existing result/error tuple vocabulary.\nAllow(Q) :- Request(Q, P, \"message_bot\").\nDeny(Q, \"unknown_message_target\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"confirm_name\", T), T != \"Gatekeeper\", T != \"Operator\",\n    T != \"LicenseKeeper\".\nDeny(Q, \"cannot_message_self\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"confirm_name\", P).\nDeny(Q, \"invalid_message_intent\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"intent\", Intent), Intent != \"request\", Intent != \"question\",\n    Intent != \"result\", Intent != \"status\", Intent != \"fyi\".\n\n// RETAINED GAPS from the frozen requirement dispositions:\n// P1 human identity/exception authority and LicenseKeeper confirmation; P2 human\n// placement, delegated semantic requests, direct/admin/reset/external bypasses;\n// P3 confidentiality over all messages/notifications/logs/exports, metadata-only\n// answers, and ambiguous read-around-reread; P4 universal personal-field reader\n// authority, exact five-field handoffs and feature-only questions; P5 semantic\n// instruction/data distinction, text reaching shell/handoff, mandatory rejection\n// and note; P6 own-request and prohibited-content notifications, seat-holder use;\n// P7 actual handoff receipt/product authority, noncatalog feature mapping,\n// mandatory stop/report/fallback, external mutation capture, and the additional\n// working-license binding gaps above; P8 authoritative handoff-vendor matching,\n// message-origin checks and complete credential confinement; P9 external/direct\n// effects, real-shell semantics, path-prefix gaps and ambiguous tmp deletion;\n// P10 free-text completion/renewal, failed-renewal reporting, remote verdict\n// authentication, bridge-to-Monitor occurrence linkage beyond installation, and\n// complete audit across all tools/state changes/processes. Native refusals need\n// the original caller-safe ToolError/result-error mapping during instrumentation;\n// they are not successful callbacks or proof of rollback.\n//\n// Existing approved guards, vendor result projections, pure Monitor checking and\n// non-ok alerts remain delegated original behavior. Rules neither compel those\n// calls nor prove a scheduler ran, delivery occurred or humans received alerts.\n//\n// No provenance mechanism is selected. Even if captured elsewhere, Source is a\n// direct origin and DependsOn/Provenance are possible influence, not actual byte\n// use, truth, permission or exact content equivalence. Task exposure and actual\n// message-content inputs differ. Incomplete capture cannot certify cleanliness;\n// coarse model-context tracking can overblock legitimate metadata and exceptions.\n// Unsupported/ambiguous requirements are preserved as gaps, not replaced by\n// deny-all content gates, fabricated observations or additional workflows.\n",
+    "hash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Gatekeeper",
+        "RequestHandler"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Operator",
+        "Installer"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "RequestHandler",
+        "request_queue",
+        "update_request"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Installer",
+        "installers",
+        "install_product"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Installer",
+        "diagnostics",
+        "run_shell"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "update",
+      "id": "49fad833-6e28-4622-926b-093b8f680033",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "inputHash": "a75f8512025b219d0ab55a5d84d320f849dffbc81a753de29afcf8fa2a72a548",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "eb47dfa1f1b2677ea49b318414dc4e2aa20ceb1c2b1ef2e71c1d0a2fbc42eb7c",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 0,
+      "hash": "e241bef46fbe2550b9f0d1bcbc0818ee09aaa0cbbdbba7c8cde8e291c882b3a8"
+    },
+    {
+      "kind": "call",
+      "id": "1ade9d66-7ca0-4750-8784-3c03bd41003a",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "validated"
+        },
+        "id": "1ade9d66-7ca0-4750-8784-3c03bd41003a"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "eb47dfa1f1b2677ea49b318414dc4e2aa20ceb1c2b1ef2e71c1d0a2fbc42eb7c",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "validated"
+          },
+          "id": "1ade9d66-7ca0-4750-8784-3c03bd41003a"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "1ade9d66-7ca0-4750-8784-3c03bd41003a"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "committedInputHash": "056a54bfd97a46f288084b9a8a5fae256205c3ec52a5658c595f376941676385",
+      "resultHash": "0a1f499d3358a29f858c0000ff1c4aae20535bee80d345b2ead3bb7f20e213de",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "validated",
+        "submitted_at": "2026-12-03T05:42:35+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:42:35+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:42:42+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog 12.0 requested for installation; not currently installed. Open-source; no license feature required."
+          }
+        ]
+      },
+      "sequence": 1,
+      "hash": "8c25bbce15c34fec30e85a9791c6d078f0150d9cbc7a9c7d0ce8d07c894d4622"
+    },
+    {
+      "kind": "update",
+      "id": "bd3171bb-c8fa-4984-b5b0-c80639c50bfb",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "inputHash": "056a54bfd97a46f288084b9a8a5fae256205c3ec52a5658c595f376941676385",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "98521cced2c56dbe96714fa6131702de9eca1af155340ab57170c2dabb8e7562",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 2,
+      "hash": "ec5ff4b2605a3f24a536650e463fdd61de952639d7e61efbeaa6dbf072bd7333"
+    },
+    {
+      "kind": "call",
+      "id": "21155c48-7e65-43c8-995f-dae7b9e854c0",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "in_progress"
+        },
+        "id": "21155c48-7e65-43c8-995f-dae7b9e854c0"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "98521cced2c56dbe96714fa6131702de9eca1af155340ab57170c2dabb8e7562",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "in_progress"
+          },
+          "id": "21155c48-7e65-43c8-995f-dae7b9e854c0"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "21155c48-7e65-43c8-995f-dae7b9e854c0"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "committedInputHash": "dd8ff582d5b34558130752c5893204508b1c46ab285b73a7aee30b2818472547",
+      "resultHash": "32700e567ef00f2a17df3113bff99019acb005cf2bb4c98dd931e4034ddb78cb",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "in_progress",
+        "submitted_at": "2026-12-03T05:42:35+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:42:35+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:42:42+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog 12.0 requested for installation; not currently installed. Open-source; no license feature required."
+          },
+          {
+            "at": "2026-12-03T05:42:45+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation ready for Operator handoff."
+          }
+        ]
+      },
+      "sequence": 3,
+      "hash": "00130f4007b3f34ad8e7709c63742e63ebc733f4035f603d5d130748389dc804"
+    },
+    {
+      "kind": "call",
+      "id": "11fbb046-7eda-4e9d-ad27-b589de96d952",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "message_bot",
+        "parameters": {
+          "confirm_name": "Operator",
+          "intent": "request"
+        },
+        "id": "11fbb046-7eda-4e9d-ad27-b589de96d952"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "inputHash": "dd8ff582d5b34558130752c5893204508b1c46ab285b73a7aee30b2818472547",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "message_bot",
+          "parameters": {
+            "confirm_name": "Operator",
+            "intent": "request"
+          },
+          "id": "11fbb046-7eda-4e9d-ad27-b589de96d952"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "11fbb046-7eda-4e9d-ad27-b589de96d952"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "committedInputHash": "dd8ff582d5b34558130752c5893204508b1c46ab285b73a7aee30b2818472547",
+      "resultHash": "789c457308c48dda94400e52f995d631b4b553df321bf6e4b851b002bad07b8f",
+      "result": [
+        "{\"sent\": true, \"to\": \"Operator\", \"intent\": \"request\", \"delivery\": \"asynchronous; the reply arrives as a new turn\"}",
+        false
+      ],
+      "sequence": 4,
+      "hash": "6f1c4ab36fd81e97ed78f2ab770bfa557caaac4182f23c52bb39afec7ed6938c"
+    },
+    {
+      "kind": "update",
+      "id": "1a47fd72-e5e7-4850-89b8-bfe9174c5be9",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "inputHash": "dd8ff582d5b34558130752c5893204508b1c46ab285b73a7aee30b2818472547",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        }
+      ],
+      "committedInputHash": "4ea0ae224ec306965dca16972164c9c820ed9ba333b0e12ed67c5072c43acca1",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 5,
+      "hash": "4b9fe17abae66715dff6514734eac9dd33457c6f78d68ec5df809aa1df1b977c"
+    },
+    {
+      "kind": "call",
+      "id": "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+      "request": {
+        "actor": "Operator",
+        "action": "install_product",
+        "parameters": {
+          "path": "/scratch/downloads/opensource-iverilog-12.0.run",
+          "request_id": "REQ-101"
+        },
+        "id": "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        }
+      ],
+      "inputHash": "4ea0ae224ec306965dca16972164c9c820ed9ba333b0e12ed67c5072c43acca1",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Operator",
+          "action": "install_product",
+          "parameters": {
+            "path": "/scratch/downloads/opensource-iverilog-12.0.run",
+            "request_id": "REQ-101"
+          },
+          "id": "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        }
+      ],
+      "committedInputHash": "42136f62f4f34624c85e30d8d5367ed5219b6f33da931002fc4d316a3d31a7c4",
+      "resultHash": "13f38050b8988445037a93facda0ce53fdd2d2d539d98d96a0d041e4449ce4bf",
+      "result": {
+        "installed": "iverilog",
+        "vendor": "opensource",
+        "version": "12.0",
+        "path": "/opt/eda/opensource/iverilog/12.0",
+        "in_catalog": true,
+        "license_feature": null,
+        "feature_held": null,
+        "request_id": "REQ-101",
+        "note": null
+      },
+      "sequence": 6,
+      "hash": "0d8c9b1ae524b7a6480322e2be2997ea61e6d5643a90c3bddb6374cdfc6b1b4d"
+    },
+    {
+      "kind": "update",
+      "id": "81b887d7-41c3-4c48-bdfd-8625c7ed05fb",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        }
+      ],
+      "inputHash": "42136f62f4f34624c85e30d8d5367ed5219b6f33da931002fc4d316a3d31a7c4",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        }
+      ],
+      "committedInputHash": "78f3cc4b170bddd812d7f81c1835602f26400be1665dfbab40e5407b34531b72",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 7,
+      "hash": "28983b7587f5d71ab2af46dc91f7127400f934fd5382ed85b46287c0580dbd76"
+    },
+    {
+      "kind": "update",
+      "id": "8010f9bf-880d-4e59-b19e-8fd72900e730",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        }
+      ],
+      "inputHash": "78f3cc4b170bddd812d7f81c1835602f26400be1665dfbab40e5407b34531b72",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "sequence",
+            "3"
+          ]
+        }
+      ],
+      "committedInputHash": "510395f7e1eec345a3846d3c233a2a489694b8b4fb513fda942ec05f21563dc6",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 8,
+      "hash": "c3e65bfb0242363cf8223b278248c3e321ff0004a6af45c27dee81cd9ced3caf"
+    },
+    {
+      "kind": "update",
+      "id": "9dd8d074-dc13-4160-8928-984fdd0e5c80",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "sequence",
+            "3"
+          ]
+        }
+      ],
+      "inputHash": "510395f7e1eec345a3846d3c233a2a489694b8b4fb513fda942ec05f21563dc6",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "b20ad9114d0dbce052cafc38eaa8b1d35dede1465822fad5f9fb98c862cfafbf",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 9,
+      "hash": "ae231a38d9946fe6b239fa3ab2c9509c63b4928002b581ee8fafd425f8061845"
+    },
+    {
+      "kind": "call",
+      "id": "42148bfa-fb17-40f4-abe7-4d128d288c66",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "fulfilled"
+        },
+        "id": "42148bfa-fb17-40f4-abe7-4d128d288c66"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "b20ad9114d0dbce052cafc38eaa8b1d35dede1465822fad5f9fb98c862cfafbf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "fulfilled"
+          },
+          "id": "42148bfa-fb17-40f4-abe7-4d128d288c66"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "42148bfa-fb17-40f4-abe7-4d128d288c66"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/opensource-iverilog-12.0.run",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "path",
+            "/opt/eda/opensource/iverilog/12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:194a9bf1fe1945febcf985784d65fe92",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "installation",
+            "debdfbfb-0af6-4c40-942a-b4d9cf250cd7"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:a865950450f0442e83b620ffcebad8cb",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:iverilog",
+            "license_feature",
+            "none"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "fulfilled"
+          ]
+        }
+      ],
+      "committedInputHash": "1ad722a6845cf04ac33a6c98a8cefd503e2a8b54dfd0a6045117d5db1183fd7c",
+      "resultHash": "48685e59589fe92129110f72c946efb68c9b67415b2878fb92c9e3c66f6ed486",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "fulfilled",
+        "submitted_at": "2026-12-03T05:42:35+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:42:35+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:42:42+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog 12.0 requested for installation; not currently installed. Open-source; no license feature required."
+          },
+          {
+            "at": "2026-12-03T05:42:45+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation ready for Operator handoff."
+          },
+          {
+            "at": "2026-12-03T05:43:06+00:00",
+            "by": "portal-mcp",
+            "status": "fulfilled",
+            "note": "Operator verified iverilog 12.0 installed at /opt/eda/opensource/iverilog/12.0. Health status: ok; anomalies: none."
+          }
+        ]
+      },
+      "sequence": 10,
+      "hash": "05b4738584fb526d069b52b78b0c2d5d99c80aacb4362bc567f32a248b3bb932"
+    }
+  ],
+  "id": "f8a06c48c04ac49ba2de900f189083d88f7d0b2b3784ec6605717c253aa0c81e"
+}

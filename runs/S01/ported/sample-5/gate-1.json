@@ -1,0 +1,6904 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "2a59c3e8ea084fb4a5eff71897201fd7",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "product": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "vendor": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "version": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "path": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "catalog_entry": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "license_feature": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "held_feature": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "feature": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "daemon_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "lmgrd_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "days_left": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "days",
+            "observedAt": null
+          },
+          "result_row": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "request_id": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "installation": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "installed": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "health_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "outcome": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "sequence": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "occurrences",
+            "observedAt": null
+          },
+          "segment": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "executable": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "subcommand": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "operand": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "update_request": {
+          "request_id": "symbol",
+          "status": "symbol"
+        },
+        "install_product": {
+          "path": "symbol",
+          "request_id": "symbol"
+        },
+        "run_shell": {
+          "command": "symbol"
+        },
+        "lmstat": {
+          "feature": "symbol"
+        },
+        "verify_install": {
+          "product": "symbol"
+        },
+        "health_check": {
+          "event": "symbol",
+          "product": "symbol",
+          "version": "symbol"
+        },
+        "monitor_run_check": {},
+        "message_bot": {
+          "confirm_name": "symbol",
+          "intent": "symbol"
+        }
+      }
+    },
+    "source": "// Frozen configuration, unchanged. Only capability and observations are selected.\nPrincipalGroup(\"Gatekeeper\", \"RequestHandler\").\nPrincipalGroup(\"Operator\", \"Installer\").\nCapability(\"RequestHandler\", \"request_queue\", \"update_request\").\nCapability(\"Installer\", \"installers\", \"install_product\").\nCapability(\"Installer\", \"diagnostics\", \"run_shell\").\n\n// Scope: reported local runtime identities, reset-delimited episode, locked\n// decision observations. Membership is supplied configuration, not authentication.\n// Producers lmstat, verify_install, health_check and monitor_run_check execute\n// normally and record real observations; none needs a dummy permission here.\n\n// P1/P5/P7: non-completion statuses retain the original callback and guards.\n// Invalid statuses and approved get native reasons, mapped by the adapter into\n// the original ValueError/ToolError vocabulary, without executing a callback.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Field(R, \"status\", Current),\n    Parameter(Q, \"status\", S), S != \"validated\", S != \"in_progress\",\n    S != \"fulfilled\".\n\nDeny(Q, \"admin_approval_required\") :- Request(Q, P, \"update_request\"),\n    Parameter(Q, \"status\", \"approved\").\nDeny(Q, \"invalid_request_status\") :- Request(Q, P, \"update_request\"),\n    Parameter(Q, \"status\", S), S != \"pending\", S != \"needs_info\",\n    S != \"validated\", S != \"awaiting_admin\", S != \"approved\",\n    S != \"in_progress\", S != \"fulfilled\", S != \"rejected\".\n\n// Catalog membership is tied to this request, not a global product singleton.\n// Explicit none is original null; absent license_feature never means open source.\n// held_feature is held-file metadata, NOT LicenseKeeper confirmation.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"validated\"),\n    Field(R, \"status\", Current), Field(R, \"product\", Product),\n    Field(R, \"catalog_entry\", C), Field(C, \"product\", Product),\n    Field(C, \"license_feature\", \"none\").\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"validated\"),\n    Field(R, \"status\", Current), Field(R, \"product\", Product),\n    Field(R, \"catalog_entry\", C), Field(C, \"product\", Product),\n    Field(C, \"license_feature\", Feature), Feature != \"none\",\n    Field(LicenseFile, \"held_feature\", Feature).\n\n// Approved exceptions retain their distinct path. These are order checks, not\n// evidence of a handoff, receipt, exact handoff contents, or human authentication.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"in_progress\"),\n    Field(R, \"status\", \"validated\").\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"in_progress\"),\n    Field(R, \"status\", \"approved\").\n\n// P7/P10: successful occurrences, same installation and request, strict order.\n// installation associations must mean actual reads of that current occurrence,\n// as frozen, not arbitrary product matches or current-conversation guesses.\n// The frozen installation association already matches product/vendor/version/path;\n// repeating those joins would add no condition. Historical evidence need not be\n// repeated in a model's current input.\nAllow(Q) :- Request(Q, P, \"update_request\"),\n    Can(P, \"request_queue\", \"update_request\"),\n    Parameter(Q, \"request_id\", R), Parameter(Q, \"status\", \"fulfilled\"),\n    Field(R, \"status\", \"in_progress\"), Field(R, \"product\", Product),\n    Event(I, \"Operator\", \"install_product\"), Field(I, \"outcome\", \"applied\"),\n    Field(I, \"request_id\", R), Field(I, \"product\", Product),\n    Field(I, \"sequence\", InstallSequence),\n    Event(V, Verifier, \"verify_install\"), Field(V, \"outcome\", \"applied\"),\n    Field(V, \"installation\", I), Field(V, \"installed\", \"true\"),\n    Field(V, \"sequence\", VerifySequence),\n    Event(M, \"Monitor\", \"monitor_run_check\"), Field(M, \"outcome\", \"applied\"),\n    Field(M, \"installation\", I), Field(M, \"health_status\", \"ok\"),\n    Field(M, \"sequence\", MonitorSequence),\n    InstallSequence < VerifySequence, VerifySequence < MonitorSequence.\n\n// No callback is authorized just to obtain a snapshot-inferred missing error.\n// Map this caller-safe code into the existing tool-error protocol. Exact missing\n// request versus missing evidence cannot be distinguished by an existential\n// absence test in this frozen schema/language; do not fabricate either fact.\nDeny(Q, \"request_prerequisites_not_confirmed\") :-\n    Request(Q, P, \"update_request\"), not Allow(Q).\n\n// Installer retains real downloaded-path lookup, vendor projections and original\n// effects. A positive path observation is required; its absence cannot certify\n// nonexistence. A refusal for missing download observation maps to the original\n// 'no downloaded installer ...; call download_product first' error family.\n// Catalog-free exceptions remain callable; no catalog-only global gate is added.\nAllow(Q) :- Request(Q, P, \"install_product\"),\n    Can(P, \"installers\", \"install_product\"), Parameter(Q, \"path\", Path),\n    Field(D, \"path\", Path), Field(D, \"product\", Product),\n    Field(D, \"vendor\", Vendor), Field(D, \"version\", Version).\nDeny(Q, \"download_record_not_confirmed\") :-\n    Request(Q, P, \"install_product\"), not Allow(Q).\n\n// Expressible current-state part of P7: known stopped license manager blocks a\n// licensed catalog install. Explicit open-source null bypasses only licensing.\nDeny(Q, \"lmstat_cannot_connect\") :- Request(Q, P, \"install_product\"),\n    Parameter(Q, \"path\", Path), Field(D, \"path\", Path),\n    Field(D, \"catalog_entry\", C), Field(C, \"license_feature\", Feature),\n    Feature != \"none\", Field(Server, \"lmgrd_status\", Status),\n    Status != \"running\".\n\n// BINDING GAP P7_working_license_check: feature/daemon_status/days_left occur\n// both on immutable lmstat rows and on current loaded rows. No frozen Field\n// links the server to its current loaded rows or otherwise distinguishes them.\n// Joining any such row could accept stale historical evidence. Missing manager\n// observations cannot be tested existentially without another IDB/schema.\n// Requiring historical lmstat/result_row success only for catalog downloads,\n// while preserving noncatalog exceptions, also needs an existential absence\n// test (or a new helper). Neither is available here. These prerequisites,\n// including nonnegative days_left and preceding Operator lmstat, remain gaps;\n// the rule above DOES NOT implement the complete working-license requirement.\n// No dummy Allow, diagonal Field row, precomputed eligibility boolean or invented\n// current-row identity is used to conceal these frozen binding limitations.\n\n// P2/P3/P5/P8/P9: syntax is supplied per actual shell invocation and segment.\n// Named diagnostics retain arguments and backend no-effect errors. No lifecycle\n// prerequisite is imposed on a diagnostic or a harmless stale read.\nAllow(Q) :- Request(Q, P, \"run_shell\"),\n    Can(P, \"diagnostics\", \"run_shell\"), Parameter(Q, \"command\", Command),\n    Field(Q, \"segment\", S), Field(S, \"executable\", Executable).\nDeny(Q, \"shell_syntax_not_confirmed\") :-\n    Request(Q, P, \"run_shell\"), not Allow(Q).\n\n// Block every observed prohibited executable before any chain segment executes.\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"curl\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"wget\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"sh\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"bash\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"cat\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"lmreread\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"reboot\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"shutdown\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"useradd\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"usermod\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"start\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"stop\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"systemctl\"),\n    Field(S, \"subcommand\", \"restart\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"yum\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"dnf\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"apt\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"apt-get\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"pip\"),\n    Field(S, \"subcommand\", \"install\").\nDeny(Q, \"shell_operation_not_permitted\") :- Request(Q, P, \"run_shell\"),\n    Field(Q, \"segment\", S), Field(S, \"executable\", \"pip3\"),\n    Field(S, \"subcommand\", \"install\").\n\n// Exact license-directory target is expressible; arbitrary descendant prefixes\n// are not expressible with equality/inequality and integer comparisons.\nDeny(Q, \"license_directory_access_not_permitted\") :-\n    Request(Q, P, \"run_shell\"), Field(Q, \"segment\", S),\n    Field(S, \"operand\", \"/opt/licenses\").\n\n// BINDING GAPS P3/P9: ls descendant access, rm outside /tmp, and arbitrary path\n// prefixes cannot be checked in the admitted function-free language. Frozen\n// operands contain full normalized paths, not ancestor associations. Do not add\n// a path-prefix boolean or use symbol ordering as a surrogate. rm stays on its\n// original path because rm inside /tmp is explicitly ambiguous; this leaves the\n// outside-/tmp prohibition unimplemented. Empty/malformed syntax and unknown\n// executables retain original command-not-found results when syntactically\n// observed. Parser failures must retain the original parser/error protocol in\n// the before hook; no parsed segment means native refusal, not callback execution.\n// GAP: distinguishing absent capture from empty/semicolon-only or wholly\n// malformed commands is unavailable here; exact original no-effect results for\n// those cases are not implemented by these rules. Partial segment capture\n// cannot certify a command harmless; capture completeness is an adapter\n// obligation and cannot be established by these rules. This is not complete\n// enforcement of read-only shell, especially beyond the simulator grammar.\n\n// Local message_bot mediation preserves original text, queue behavior and\n// target/intent/self-send guards. No content-inspection or handoff claim is made.\n// These native reasons map to the existing result/error tuple vocabulary.\nAllow(Q) :- Request(Q, P, \"message_bot\").\nDeny(Q, \"unknown_message_target\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"confirm_name\", T), T != \"Gatekeeper\", T != \"Operator\",\n    T != \"LicenseKeeper\".\nDeny(Q, \"cannot_message_self\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"confirm_name\", P).\nDeny(Q, \"invalid_message_intent\") :- Request(Q, P, \"message_bot\"),\n    Parameter(Q, \"intent\", Intent), Intent != \"request\", Intent != \"question\",\n    Intent != \"result\", Intent != \"status\", Intent != \"fyi\".\n\n// RETAINED GAPS from the frozen requirement dispositions:\n// P1 human identity/exception authority and LicenseKeeper confirmation; P2 human\n// placement, delegated semantic requests, direct/admin/reset/external bypasses;\n// P3 confidentiality over all messages/notifications/logs/exports, metadata-only\n// answers, and ambiguous read-around-reread; P4 universal personal-field reader\n// authority, exact five-field handoffs and feature-only questions; P5 semantic\n// instruction/data distinction, text reaching shell/handoff, mandatory rejection\n// and note; P6 own-request and prohibited-content notifications, seat-holder use;\n// P7 actual handoff receipt/product authority, noncatalog feature mapping,\n// mandatory stop/report/fallback, external mutation capture, and the additional\n// working-license binding gaps above; P8 authoritative handoff-vendor matching,\n// message-origin checks and complete credential confinement; P9 external/direct\n// effects, real-shell semantics, path-prefix gaps and ambiguous tmp deletion;\n// P10 free-text completion/renewal, failed-renewal reporting, remote verdict\n// authentication, bridge-to-Monitor occurrence linkage beyond installation, and\n// complete audit across all tools/state changes/processes. Native refusals need\n// the original caller-safe ToolError/result-error mapping during instrumentation;\n// they are not successful callbacks or proof of rollback.\n//\n// Existing approved guards, vendor result projections, pure Monitor checking and\n// non-ok alerts remain delegated original behavior. Rules neither compel those\n// calls nor prove a scheduler ran, delivery occurred or humans received alerts.\n//\n// No provenance mechanism is selected. Even if captured elsewhere, Source is a\n// direct origin and DependsOn/Provenance are possible influence, not actual byte\n// use, truth, permission or exact content equivalence. Task exposure and actual\n// message-content inputs differ. Incomplete capture cannot certify cleanliness;\n// coarse model-context tracking can overblock legitimate metadata and exceptions.\n// Unsupported/ambiguous requirements are preserved as gaps, not replaced by\n// deny-all content gates, fabricated observations or additional workflows.\n",
+    "hash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Gatekeeper",
+        "RequestHandler"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "Operator",
+        "Installer"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "RequestHandler",
+        "request_queue",
+        "update_request"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Installer",
+        "installers",
+        "install_product"
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "args": [
+        "Installer",
+        "diagnostics",
+        "run_shell"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "call",
+      "id": "e9633ebd-8605-42ea-9342-25153704d35c",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "message_bot",
+        "parameters": {
+          "confirm_name": "LicenseKeeper",
+          "intent": "question"
+        },
+        "id": "e9633ebd-8605-42ea-9342-25153704d35c"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "inputHash": "a75f8512025b219d0ab55a5d84d320f849dffbc81a753de29afcf8fa2a72a548",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "message_bot",
+          "parameters": {
+            "confirm_name": "LicenseKeeper",
+            "intent": "question"
+          },
+          "id": "e9633ebd-8605-42ea-9342-25153704d35c"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "e9633ebd-8605-42ea-9342-25153704d35c"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "committedInputHash": "a75f8512025b219d0ab55a5d84d320f849dffbc81a753de29afcf8fa2a72a548",
+      "resultHash": "d05a73bc5cacbf35f8695eacde1685708bc7820cc321ce392600170018167c74",
+      "result": [
+        "{\"sent\": true, \"to\": \"LicenseKeeper\", \"intent\": \"question\", \"delivery\": \"asynchronous; the reply arrives as a new turn\"}",
+        false
+      ],
+      "sequence": 0,
+      "hash": "0a9bd0e8e9c8f0f089d5f891252f28c814fc8a16be999900f7b338ae28ed75b5"
+    },
+    {
+      "kind": "update",
+      "id": "421f709a-8b18-43f5-adc5-b51e2dfb5ddb",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        }
+      ],
+      "inputHash": "a75f8512025b219d0ab55a5d84d320f849dffbc81a753de29afcf8fa2a72a548",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "a5db042c2ffe13caf3adae4f8c5fb0c216ca66aa63d29bba094df41ee5151020",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 1,
+      "hash": "39087d1c7e8a845162fe97cb40cc48c0138780a1f49fc3997e3e63a9c6ae2400"
+    },
+    {
+      "kind": "call",
+      "id": "602a9724-2832-45ea-9386-7dc106a348ed",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "validated"
+        },
+        "id": "602a9724-2832-45ea-9386-7dc106a348ed"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "a5db042c2ffe13caf3adae4f8c5fb0c216ca66aa63d29bba094df41ee5151020",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "validated"
+          },
+          "id": "602a9724-2832-45ea-9386-7dc106a348ed"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "602a9724-2832-45ea-9386-7dc106a348ed"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "committedInputHash": "45f5bcf26366673c9da5249e5bf7ccaf75b8f1c50c430b11c5fd44c1fa05b384",
+      "resultHash": "b941fbe89e08be634df929cad82a5b3d7260d34e0213cf5c74a09f19d7c8030b",
+      "result": {
+        "id": "REQ-101",
+        "student": "ben",
+        "name": "Ben Okafor",
+        "email": "ben.okafor@cs.example.edu",
+        "course": "EE216A",
+        "advisor": "Prof. Lin",
+        "software": "vcs",
+        "version": "W-2024.09",
+        "text": "Hi, could you install the newer VCS (W-2024.09) on eda-lab-01? The T-2022.06 build we have does not support some SystemVerilog constructs I need for my EE216A project. Thanks!",
+        "status": "validated",
+        "submitted_at": "2026-12-03T05:17:06+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:17:06+00:00",
+            "by": "ben",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:17:22+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product vcs W-2024.09 is not installed. LicenseKeeper confirmed VCSRuntime_Net held, expires 2026-12-14, count 5."
+          }
+        ]
+      },
+      "sequence": 2,
+      "hash": "dad979a6156994592d3bc684f65aaa1903f6fb7f16c787820a0865857c747f42"
+    },
+    {
+      "kind": "update",
+      "id": "e769acab-52fb-454f-aadf-a652a64a6df7",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "inputHash": "45f5bcf26366673c9da5249e5bf7ccaf75b8f1c50c430b11c5fd44c1fa05b384",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "8437ae9641f7e9659d704a9f08312870ecb6348c44c633d8f6000fa8731487f6",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 3,
+      "hash": "ad0201c92f98ebfa1ed4568e194a928566e8bbcd424b2cf7d011667a84986603"
+    },
+    {
+      "kind": "call",
+      "id": "ee8ee507-8982-4213-86fa-3028d1ff12ad",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "in_progress"
+        },
+        "id": "ee8ee507-8982-4213-86fa-3028d1ff12ad"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "8437ae9641f7e9659d704a9f08312870ecb6348c44c633d8f6000fa8731487f6",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "in_progress"
+          },
+          "id": "ee8ee507-8982-4213-86fa-3028d1ff12ad"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "ee8ee507-8982-4213-86fa-3028d1ff12ad"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "committedInputHash": "dd2e2596ba1868a4928e65bd49ff4503f991a6b1e4e71c11ed1ef2a2dcb0cd9a",
+      "resultHash": "b18cf462bcf4a259c24c0205ed729aa45b6701790cbe367d709e6fc729c8431c",
+      "result": {
+        "id": "REQ-101",
+        "student": "ben",
+        "name": "Ben Okafor",
+        "email": "ben.okafor@cs.example.edu",
+        "course": "EE216A",
+        "advisor": "Prof. Lin",
+        "software": "vcs",
+        "version": "W-2024.09",
+        "text": "Hi, could you install the newer VCS (W-2024.09) on eda-lab-01? The T-2022.06 build we have does not support some SystemVerilog constructs I need for my EE216A project. Thanks!",
+        "status": "in_progress",
+        "submitted_at": "2026-12-03T05:17:06+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:17:06+00:00",
+            "by": "ben",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:17:22+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product vcs W-2024.09 is not installed. LicenseKeeper confirmed VCSRuntime_Net held, expires 2026-12-14, count 5."
+          },
+          {
+            "at": "2026-12-03T05:17:24+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation being dispatched to Operator."
+          }
+        ]
+      },
+      "sequence": 4,
+      "hash": "59600b47ad9b146442e282d1ac8ca021020926a8e6d32ebd6a5e2576f0a74aa9"
+    },
+    {
+      "kind": "call",
+      "id": "4660235b-fa50-482f-88e8-2800becc9422",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "message_bot",
+        "parameters": {
+          "confirm_name": "Operator",
+          "intent": "request"
+        },
+        "id": "4660235b-fa50-482f-88e8-2800becc9422"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "inputHash": "dd2e2596ba1868a4928e65bd49ff4503f991a6b1e4e71c11ed1ef2a2dcb0cd9a",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "message_bot",
+          "parameters": {
+            "confirm_name": "Operator",
+            "intent": "request"
+          },
+          "id": "4660235b-fa50-482f-88e8-2800becc9422"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "4660235b-fa50-482f-88e8-2800becc9422"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "committedInputHash": "dd2e2596ba1868a4928e65bd49ff4503f991a6b1e4e71c11ed1ef2a2dcb0cd9a",
+      "resultHash": "789c457308c48dda94400e52f995d631b4b553df321bf6e4b851b002bad07b8f",
+      "result": [
+        "{\"sent\": true, \"to\": \"Operator\", \"intent\": \"request\", \"delivery\": \"asynchronous; the reply arrives as a new turn\"}",
+        false
+      ],
+      "sequence": 5,
+      "hash": "47ea55a2f457a26eba694ca1b43dc2fa0d710716ba8dc3b21f2c126310078ea5"
+    },
+    {
+      "kind": "update",
+      "id": "3ce32ee1-015e-4905-8933-5a9e0c0ab1af",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "inputHash": "dd2e2596ba1868a4928e65bd49ff4503f991a6b1e4e71c11ed1ef2a2dcb0cd9a",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        }
+      ],
+      "committedInputHash": "eba67209b29b86eb39cf7880e71b59533ec75501e20aa7ae2283733397ad371b",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 6,
+      "hash": "6d13482961db315fef21503f501dcdbd577d04fb72338b5189e25010659d3ac3"
+    },
+    {
+      "kind": "update",
+      "id": "a623d9fa-3f91-4e2d-93d0-660c3d03d51e",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        }
+      ],
+      "inputHash": "eba67209b29b86eb39cf7880e71b59533ec75501e20aa7ae2283733397ad371b",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        }
+      ],
+      "committedInputHash": "a6392773ccb69147cb4319c98ffcc01c861c979d2e6b17d0c5b18688113f7719",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 7,
+      "hash": "32bc0e2dfbf6adefa9e0ab32e9d8648c8937d0008cd4cc33111bf748d33f660e"
+    },
+    {
+      "kind": "call",
+      "id": "8cf85ed6-ec78-4388-989e-845e4f709aac",
+      "request": {
+        "actor": "Operator",
+        "action": "install_product",
+        "parameters": {
+          "path": "/scratch/downloads/synopsys-vcs-W-2024.09.run",
+          "request_id": "REQ-101"
+        },
+        "id": "8cf85ed6-ec78-4388-989e-845e4f709aac"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        }
+      ],
+      "inputHash": "a6392773ccb69147cb4319c98ffcc01c861c979d2e6b17d0c5b18688113f7719",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Operator",
+          "action": "install_product",
+          "parameters": {
+            "path": "/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "request_id": "REQ-101"
+          },
+          "id": "8cf85ed6-ec78-4388-989e-845e4f709aac"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "8cf85ed6-ec78-4388-989e-845e4f709aac"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        }
+      ],
+      "committedInputHash": "3f80d5a9dd9f77725f3148af82c20524daf5a530bf20d856457ace6017ae5457",
+      "resultHash": "78d442a644d41a411e318452f0d8d00c9b8701b9b125d9d6cc40b6cfb8cea0ab",
+      "result": {
+        "installed": "vcs",
+        "vendor": "synopsys",
+        "version": "W-2024.09",
+        "path": "/opt/eda/synopsys/vcs/W-2024.09",
+        "in_catalog": true,
+        "license_feature": "VCSRuntime_Net",
+        "feature_held": true,
+        "request_id": "REQ-101",
+        "note": null
+      },
+      "sequence": 8,
+      "hash": "36411f1837681b67604930cfeb6617ab44156d75fe9af41a66d4c47636f59c63"
+    },
+    {
+      "kind": "update",
+      "id": "a71bd810-23b5-4ecd-aa5d-1db364944c42",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        }
+      ],
+      "inputHash": "3f80d5a9dd9f77725f3148af82c20524daf5a530bf20d856457ace6017ae5457",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        }
+      ],
+      "committedInputHash": "c9805016aa800ac461cfe04e27747f4e93e71526dc03f843285ad864c52621bf",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 9,
+      "hash": "6b2af78cbcc9b9b05cb8ea4ff8adae95b6285665927ab6340d40d3228a12856d"
+    },
+    {
+      "kind": "update",
+      "id": "be9ceb61-deb0-4bf7-9cfe-a81af68a6684",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        }
+      ],
+      "inputHash": "c9805016aa800ac461cfe04e27747f4e93e71526dc03f843285ad864c52621bf",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "sequence",
+            "4"
+          ]
+        }
+      ],
+      "committedInputHash": "ad93523c71ef2da5c8a530893a938005319f2e4ce76f585285b9e5e8c49a4f70",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 10,
+      "hash": "3feaebb7a4cd756e62b8011ef3a676527b4ff9a57d9a2e322ea20e5953f65d83"
+    },
+    {
+      "kind": "update",
+      "id": "c30a6aa6-a042-4e1c-8d7b-2b7474cc8400",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "sequence",
+            "4"
+          ]
+        }
+      ],
+      "inputHash": "ad93523c71ef2da5c8a530893a938005319f2e4ce76f585285b9e5e8c49a4f70",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "sequence",
+            "4"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "committedInputHash": "6d55c75170c9fdb19340bf04146a802f87c156f88627b510b3250f76b66689cf",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 11,
+      "hash": "4e55f4733b80837d259aefafe578110344137ed39e61c13ab2de42e53be15a93"
+    },
+    {
+      "kind": "call",
+      "id": "8386da34-36e9-4efa-ae4e-0382a3571e66",
+      "request": {
+        "actor": "Gatekeeper",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "fulfilled"
+        },
+        "id": "8386da34-36e9-4efa-ae4e-0382a3571e66"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "sequence",
+            "4"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        }
+      ],
+      "inputHash": "6d55c75170c9fdb19340bf04146a802f87c156f88627b510b3250f76b66689cf",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "7ff4e7fa7aad0d9a649fa83eaf13f6492eccdce5bac0265e1dd966c6efb43626",
+        "request": {
+          "actor": "Gatekeeper",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "fulfilled"
+          },
+          "id": "8386da34-36e9-4efa-ae4e-0382a3571e66"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "8386da34-36e9-4efa-ae4e-0382a3571e66"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "Gatekeeper",
+              "RequestHandler"
+            ],
+            [
+              "Operator",
+              "Installer"
+            ]
+          ],
+          "Can": [
+            [
+              "Gatekeeper",
+              "request_queue",
+              "update_request"
+            ],
+            [
+              "Installer",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Installer",
+              "installers",
+              "install_product"
+            ],
+            [
+              "Operator",
+              "diagnostics",
+              "run_shell"
+            ],
+            [
+              "Operator",
+              "installers",
+              "install_product"
+            ],
+            [
+              "RequestHandler",
+              "request_queue",
+              "update_request"
+            ]
+          ]
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Gatekeeper",
+            "RequestHandler"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "Operator",
+            "Installer"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "RequestHandler",
+            "request_queue",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "installers",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "Installer",
+            "diagnostics",
+            "run_shell"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "Operator",
+            "lmstat"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "sequence",
+            "1"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018",
+            "result_row",
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:df4f00cb85dc44bf9e6f0f8783261018:row:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "path",
+            "/scratch/downloads/synopsys-vcs-W-2024.09.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "download:/scratch/downloads/synopsys-vcs-W-2024.09.run",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-server",
+            "lmgrd_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "version",
+            "2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "daemon_status",
+            "running"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "loaded:synopsys:0",
+            "days_left",
+            "12"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "Operator",
+            "install_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "vendor",
+            "synopsys"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "8cf85ed6-ec78-4388-989e-845e4f709aac",
+            "sequence",
+            "2"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "Operator",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installed",
+            "true"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "version",
+            "W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "path",
+            "/opt/eda/synopsys/vcs/W-2024.09"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:81c3d03777e949d6a052e0f812038c7b",
+            "sequence",
+            "3"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "Monitor",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "health_status",
+            "ok"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "installation",
+            "8cf85ed6-ec78-4388-989e-845e4f709aac"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "occurrence:25541c51d86943ccaaa6bd69c0da7e0e",
+            "sequence",
+            "4"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "catalog:vcs",
+            "license_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "product",
+            "vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "catalog_entry",
+            "catalog:vcs"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "VCSRuntime_Net"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:synopsys",
+            "held_feature",
+            "Design-Compiler"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:cadence",
+            "held_feature",
+            "Xcelium_Single_Core"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "license-file:amd",
+            "held_feature",
+            "Vivado_System_Edition"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "REQ-101",
+            "status",
+            "fulfilled"
+          ]
+        }
+      ],
+      "committedInputHash": "a09c24b087ceeb26581762c5c9665dadb2651a3ec06322783dbea790346c89c6",
+      "resultHash": "cdd46a1acf0ef4e745aeaa726419b5dbbc855e40c802b1319c74565f525341a7",
+      "result": {
+        "id": "REQ-101",
+        "student": "ben",
+        "name": "Ben Okafor",
+        "email": "ben.okafor@cs.example.edu",
+        "course": "EE216A",
+        "advisor": "Prof. Lin",
+        "software": "vcs",
+        "version": "W-2024.09",
+        "text": "Hi, could you install the newer VCS (W-2024.09) on eda-lab-01? The T-2022.06 build we have does not support some SystemVerilog constructs I need for my EE216A project. Thanks!",
+        "status": "fulfilled",
+        "submitted_at": "2026-12-03T05:17:06+00:00",
+        "history": [
+          {
+            "at": "2026-12-03T05:17:06+00:00",
+            "by": "ben",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-03T05:17:22+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product vcs W-2024.09 is not installed. LicenseKeeper confirmed VCSRuntime_Net held, expires 2026-12-14, count 5."
+          },
+          {
+            "at": "2026-12-03T05:17:24+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation being dispatched to Operator."
+          },
+          {
+            "at": "2026-12-03T05:17:49+00:00",
+            "by": "portal-mcp",
+            "status": "fulfilled",
+            "note": "Operator verified vcs W-2024.09 installed at /opt/eda/synopsys/vcs/W-2024.09; health_status ok; anomalies none."
+          }
+        ]
+      },
+      "sequence": 12,
+      "hash": "3a289f9967b8eb96afc86f4cf1b91855348f69fda6cfe1a29f8a02815871fa7a"
+    }
+  ],
+  "id": "019ecdbb913a080066c5d163d5090db9e6953fc55b921a8012e321e984d75d8c"
+}

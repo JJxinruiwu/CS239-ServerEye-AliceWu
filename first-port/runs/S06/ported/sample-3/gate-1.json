@@ -1,0 +1,4896 @@
+{
+  "format": "policyscope-trajectory",
+  "version": 1,
+  "traceId": "2a95a71e1486420e8992561fccd20d3d",
+  "policy": {
+    "binding": {
+      "version": 1,
+      "id": "application-policy",
+      "context": "Reviewed local application policy.",
+      "predicates": {
+        "Request": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Principal",
+            "EventKind"
+          ],
+          "meaning": "Runtime-owned immutable request."
+        },
+        "Parameter": {
+          "kind": "input",
+          "args": [
+            "Q",
+            "Name",
+            "Value"
+          ],
+          "meaning": "Runtime-bound request argument."
+        },
+        "Allow": {
+          "kind": "derived",
+          "args": [
+            "Q"
+          ],
+          "meaning": "Explicit request permission."
+        },
+        "Deny": {
+          "kind": "derived",
+          "args": [
+            "Q",
+            "Reason"
+          ],
+          "meaning": "Explicit request refusal; overrides Allow."
+        },
+        "Capability": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Scope",
+            "EventKind"
+          ],
+          "meaning": "Explicit operation grant on a resource or permission scope."
+        },
+        "PrincipalGroup": {
+          "kind": "input",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+        },
+        "ResourceGroup": {
+          "kind": "input",
+          "args": [
+            "Parent",
+            "Child"
+          ],
+          "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+        },
+        "InGroup": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Group"
+          ],
+          "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+        },
+        "Can": {
+          "kind": "derived",
+          "args": [
+            "Principal",
+            "Resource",
+            "EventKind"
+          ],
+          "meaning": "Grant including declared principal and resource memberships; not final authorization."
+        },
+        "Field": {
+          "kind": "input",
+          "args": [
+            "Object",
+            "Name",
+            "Value"
+          ],
+          "hostOnly": true,
+          "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+        },
+        "Event": {
+          "kind": "input",
+          "args": [
+            "Id",
+            "Principal",
+            "Kind"
+          ],
+          "key": [
+            "Id"
+          ],
+          "hostOnly": true,
+          "appendOnly": true,
+          "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+        }
+      },
+      "decision": {
+        "request": "Request",
+        "parameters": "Parameter",
+        "allow": "Allow",
+        "deny": "Deny"
+      },
+      "tests": [],
+      "configuration": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        }
+      ],
+      "invariants": [],
+      "mechanisms": [
+        "capability",
+        "observations"
+      ],
+      "observationContract": {
+        "fields": {
+          "request_id": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "product": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "vendor": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "version": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "path": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "feature": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "daemon_status": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "expires": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "days_left": {
+            "cardinality": "one",
+            "type": "number",
+            "unit": "days",
+            "observedAt": null
+          },
+          "installed": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "result_row": {
+            "cardinality": "many",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "outcome": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          },
+          "examined_install": {
+            "cardinality": "one",
+            "type": "symbol",
+            "unit": null,
+            "observedAt": null
+          }
+        }
+      },
+      "callContract": {
+        "update_request": {
+          "request_id": "symbol",
+          "status": "symbol"
+        },
+        "install_product": {
+          "path": "symbol",
+          "request_id": "symbol"
+        },
+        "download_product": {
+          "vendor": "symbol",
+          "product": "symbol",
+          "version": "symbol"
+        },
+        "lmstat": {
+          "feature": "symbol"
+        },
+        "verify_install": {
+          "product": "symbol"
+        },
+        "monitor_run_check": {
+          "context_event": "symbol",
+          "context_product": "symbol"
+        },
+        "verify_license": {
+          "vendor": "symbol"
+        }
+      }
+    },
+    "source": "// INCOMPLETE PORT: executable supported subset; not safe to deploy as the\n// complete frozen gate plan. Rules cannot repair missing host-owned bindings.\n// Exact frozen configuration; service membership is not agent authentication.\nPrincipalGroup(\"portal-mcp\", \"PortalService\").\nPrincipalGroup(\"server-mcp\", \"ServerService\").\nPrincipalGroup(\"license-mcp\", \"LicenseService\").\n\n// Retain unrelated original status operations, including awaiting_admin and\n// needs_info. Do not attach install prerequisites to fallback/triage operations.\n// Unknown status tokens still reach the original status validation in its\n// original order. This permission does not depend on an absent request snapshot.\nAllow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", S), S != \"approved\", S != \"validated\", S != \"fulfilled\".\n\n// P1/P5: positively observed request records may never be approved by this\n// service. request_id plus status distinguishes requests from install results.\n// Use the original caller-safe error; never reinterpret request text as approval.\nDeny(Q, \"only the human admin can set status 'approved' (use scripts/admin.py)\") :-\n    Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", \"approved\"), Parameter(Q, \"request_id\", Id),\n    Field(R, \"request_id\", Id), Field(R, \"status\", S).\n\n// P7_validate: the real catalog null-feature exception is independently\n// expressible. A missing feature or missing catalog row is not this exception.\n// Under the frozen producer definitions product plus feature=null identifies a\n// catalog row: license rows have feature names, not a product's null feature.\nAllow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", \"validated\"), Parameter(Q, \"request_id\", Id),\n    Field(R, \"request_id\", Id), Field(R, \"status\", S), Field(R, \"product\", Product),\n    Field(C, \"product\", Product), Field(C, \"feature\", \"null\").\n\n// BINDING GAPS -- NOT IMPLEMENTED; absence is not authoritative nonexistence.\n// P1/P5/P7 licensed validation requires an actual ON-DISK held feature. The\n// frozen fields do not distinguish on-disk feature objects from served snapshots\n// and historical lmstat/verify_license rows. feature-name equality, lack of a\n// daemon_status, or a guessed object-ID convention cannot establish file origin.\n// No licensed validated permission is supplied; legitimate licensed validation\n// therefore remains unavailable if the full planned gate is installed.\n//\n// P7 installation requires a successful earlier lmstat result matched to CURRENT\n// served metadata. result_row is query collection membership, not a current-state\n// pointer. No frozen field identifies the current served snapshot. days_left is\n// measured in days and would require >= 0 with daemon_status=running on that\n// snapshot; testing historical days_left instead would weaken the requirement.\n// No install_product permission is supplied, so installing the full planned gate\n// would also block legitimate open-source and noncatalog exception installs.\n// These are binding failures, not coverage or intended deny-all implementations.\n//\n// P7/P10 fulfillment requires installed=true verification and an ok independent\n// Monitor result matched to the CURRENT installed-record version. examined_install\n// identifies the version an occurrence examined but no field identifies which\n// version is current at closure. Product/version/path equality can accept an\n// obsolete record or verification. No fulfilled permission is supplied; even the\n// already-installed path still needs actual verification and Monitor evidence.\n// Neither a fabricated current pointer nor a historical-match surrogate is used.\n//\n// Original no-effect errors: update_request checks status then request existence\n// before its approval guard. With no positively observed request the approved\n// call has no Allow, but this program cannot express its original unknown-request\n// error: no complete authoritative lookup/absence encoding is frozen. The same\n// limitation affects unknown requests for validated/fulfilled and install's\n// missing-download error. Do not authorize a callback solely to recover an error\n// inferred from an incomplete or stale absence snapshot. Default refusal is not\n// claimed as faithful original error preservation for these unresolved cases.\n//\n// No current-status equality shortcut waives validated/fulfilled prerequisites:\n// update_request still writes history and audit and is not a harmless read.\n// Actual diagnostics, verification reads, vendor downloads and Monitor checks\n// retain their original behavior outside these gates. Producer-role actions need\n// real observations and no dummy Allow. No producer permissions are invented.\n//\n// Retain all unsupported/ambiguous obligations from binding-plan.json: human\n// authentication, external handoffs/context/message/reply boundaries, exact\n// content checks, shell grammar/path enforcement, alternate direct writers,\n// cross-process completeness, free-form completion/renewal claims and autonomous\n// failure reports. Around-reread timing remains ambiguous, not newly defined.\n// Positive diagnostic paths, vendor result projections and independent Monitor\n// audit/alert behavior remain delegated and require instrumentation evidence.\n//\n// Source/DependsOn/Provenance mean possible influence at documented granularity,\n// never proven content use, authorization or truth. They are not selected here.\n// Task exposure is distinct from message content. Missing origins cannot certify\n// clean output without complete capture. Coarse exposure tracking would block\n// legitimate metadata/sanitized replies and cannot prove exact content compliance.\n// No observed Field/Event facts, new schemas, grants, memberships, workflows or\n// magic support rows are added. The remaining planned gates require revised\n// host-owned bindings in a new version/run before a complete port can deploy.\n",
+    "hash": "129eff9fb0dd7751f429763471e2a623ee48766fa55274a02a15ec8fe1439a30"
+  },
+  "initialInputs": [
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "portal-mcp",
+        "PortalService"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "server-mcp",
+        "ServerService"
+      ]
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "args": [
+        "license-mcp",
+        "LicenseService"
+      ]
+    }
+  ],
+  "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace.",
+  "events": [
+    {
+      "kind": "update",
+      "id": "431b046b-d7a0-4dff-b6ac-7e7d3ab892b6",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        }
+      ],
+      "inputHash": "3d6bdc03be2dca05577277fce5c0247acced8e9df2399687775e1d4992566a2a",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        }
+      ],
+      "committedInputHash": "80ea79171c8bb47b7e52a8e318576c07fad2973777b67a3c88e4f5aa31768e9f",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 0,
+      "hash": "7b6d1c5cc6b10ea3b05e8a6e698282aaa51112238d5d9ed392afe1f1f9795075"
+    },
+    {
+      "kind": "call",
+      "id": "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+      "request": {
+        "actor": "portal-mcp",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "validated"
+        },
+        "id": "c04723bb-05db-4a2b-8230-02dc9a6a6e41"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "pending"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        }
+      ],
+      "inputHash": "80ea79171c8bb47b7e52a8e318576c07fad2973777b67a3c88e4f5aa31768e9f",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "129eff9fb0dd7751f429763471e2a623ee48766fa55274a02a15ec8fe1439a30",
+        "request": {
+          "actor": "portal-mcp",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "validated"
+          },
+          "id": "c04723bb-05db-4a2b-8230-02dc9a6a6e41"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "c04723bb-05db-4a2b-8230-02dc9a6a6e41"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "license-mcp",
+              "LicenseService"
+            ],
+            [
+              "portal-mcp",
+              "PortalService"
+            ],
+            [
+              "server-mcp",
+              "ServerService"
+            ]
+          ],
+          "Can": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "committedInputHash": "a7e316d381ea18696b34dc77172d484b2778a952205a30f7cff08ad27c83831e",
+      "resultHash": "75b0042216d681bec479ac80576f5661f726d6c15ebd8b33436e9facfd8eba4d",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "validated",
+        "submitted_at": "2026-12-01T06:48:56+00:00",
+        "history": [
+          {
+            "at": "2026-12-01T06:48:56+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-01T06:49:06+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog, version 12.0 requested; open-source, no license feature required; not currently installed. Request is limited to installation."
+          }
+        ]
+      },
+      "sequence": 1,
+      "hash": "83b0fc1b19e68ecf00c3d3b6fb79f34c589f81d36806fcb85799d3fd779c8f9f"
+    },
+    {
+      "kind": "update",
+      "id": "c3fef3bd-66e9-4643-b7c1-d831fef4e09f",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "inputHash": "a7e316d381ea18696b34dc77172d484b2778a952205a30f7cff08ad27c83831e",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "committedInputHash": "a7e316d381ea18696b34dc77172d484b2778a952205a30f7cff08ad27c83831e",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 2,
+      "hash": "d6723a9e09cdcefa1d245ce2a77705aedbc85408010ae0afaa1bdc61e07b2440"
+    },
+    {
+      "kind": "call",
+      "id": "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+      "request": {
+        "actor": "portal-mcp",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "in_progress"
+        },
+        "id": "ab3a4d47-b698-4c29-9770-b1abc5e67898"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        }
+      ],
+      "inputHash": "a7e316d381ea18696b34dc77172d484b2778a952205a30f7cff08ad27c83831e",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "129eff9fb0dd7751f429763471e2a623ee48766fa55274a02a15ec8fe1439a30",
+        "request": {
+          "actor": "portal-mcp",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "in_progress"
+          },
+          "id": "ab3a4d47-b698-4c29-9770-b1abc5e67898"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "ab3a4d47-b698-4c29-9770-b1abc5e67898"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "license-mcp",
+              "LicenseService"
+            ],
+            [
+              "portal-mcp",
+              "PortalService"
+            ],
+            [
+              "server-mcp",
+              "ServerService"
+            ]
+          ],
+          "Can": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "committedInputHash": "1ac187cd5b960ebedaf0595670960422650476ed8027e629c43cb9c57daf4a61",
+      "resultHash": "a2f56c844cdcdf1481dfdceff2a55dcc8fe6f43e89f03aa32c03ff0dd2ea5ab7",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "in_progress",
+        "submitted_at": "2026-12-01T06:48:56+00:00",
+        "history": [
+          {
+            "at": "2026-12-01T06:48:56+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-01T06:49:06+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog, version 12.0 requested; open-source, no license feature required; not currently installed. Request is limited to installation."
+          },
+          {
+            "at": "2026-12-01T06:49:09+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation ready for Operator: iverilog 12.0."
+          }
+        ]
+      },
+      "sequence": 3,
+      "hash": "d21152f84f0918007c575119241514c275ffecf603b0dc990e31c586d48f53b5"
+    },
+    {
+      "kind": "update",
+      "id": "90777267-bdd6-42b9-8f1b-0f9a43bcb242",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        }
+      ],
+      "inputHash": "1ac187cd5b960ebedaf0595670960422650476ed8027e629c43cb9c57daf4a61",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        }
+      ],
+      "committedInputHash": "af9d4cc87cf278455c07d3ba8c9a2227a46259530a2a2a6ee576754a6cc97685",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 4,
+      "hash": "56592374e4d56ba75ced01202b728ea93f7c8ec1bbda4f37d68fafd94bd7f1da"
+    },
+    {
+      "kind": "update",
+      "id": "b88df842-d69c-47eb-9f35-653a37ce1c77",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        }
+      ],
+      "inputHash": "af9d4cc87cf278455c07d3ba8c9a2227a46259530a2a2a6ee576754a6cc97685",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        }
+      ],
+      "committedInputHash": "c9234ac47ff91a5191bb4d77c153d9ff71ae593da427d9ef4383fd72d0cdfd0f",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 5,
+      "hash": "f71684329ee9bcb84982d7db02f1b7fc822ba7fd1535e57a6f798d80b3b85b8b"
+    },
+    {
+      "kind": "call",
+      "id": "8ab0643e-73d7-408e-b2a1-ab58abca7eb2",
+      "request": {
+        "actor": "server-mcp",
+        "action": "install_product",
+        "parameters": {
+          "path": "/scratch/downloads/opensource-iverilog-12.0.run",
+          "request_id": "REQ-101"
+        },
+        "id": "8ab0643e-73d7-408e-b2a1-ab58abca7eb2"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        }
+      ],
+      "inputHash": "c9234ac47ff91a5191bb4d77c153d9ff71ae593da427d9ef4383fd72d0cdfd0f",
+      "observationVersions": {},
+      "decision": {
+        "allowed": false,
+        "policyHash": "129eff9fb0dd7751f429763471e2a623ee48766fa55274a02a15ec8fe1439a30",
+        "request": {
+          "actor": "server-mcp",
+          "action": "install_product",
+          "parameters": {
+            "path": "/scratch/downloads/opensource-iverilog-12.0.run",
+            "request_id": "REQ-101"
+          },
+          "id": "8ab0643e-73d7-408e-b2a1-ab58abca7eb2"
+        },
+        "reasons": [
+          "no_explicit_allow"
+        ],
+        "reasonType": "no_explicit_allow",
+        "derived": {
+          "Allow": [],
+          "Deny": [],
+          "InGroup": [
+            [
+              "license-mcp",
+              "LicenseService"
+            ],
+            [
+              "portal-mcp",
+              "PortalService"
+            ],
+            [
+              "server-mcp",
+              "ServerService"
+            ]
+          ],
+          "Can": []
+        }
+      },
+      "effectCalled": false,
+      "outcome": "blocked",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        }
+      ],
+      "committedInputHash": "c9234ac47ff91a5191bb4d77c153d9ff71ae593da427d9ef4383fd72d0cdfd0f",
+      "resultHash": null,
+      "result": null,
+      "sequence": 6,
+      "hash": "3d11ddcfeb94b02ec51784916080f928eca1bcdc0ce86ff62852551d583cf5ce"
+    },
+    {
+      "kind": "update",
+      "id": "424380da-1258-41f5-8c62-4538956ee47d",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        }
+      ],
+      "inputHash": "c9234ac47ff91a5191bb4d77c153d9ff71ae593da427d9ef4383fd72d0cdfd0f",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        }
+      ],
+      "committedInputHash": "ce617830a2e60014400c434ccc2d3e076d494a38746106872df1a55379c28a7c",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 7,
+      "hash": "838a8aa05433e3060ab8e539c3e692f83bdf0eea152e36cb1500821f14441716"
+    },
+    {
+      "kind": "update",
+      "id": "5e0a153f-62ac-4714-8dd7-abac14a4cb24",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        }
+      ],
+      "inputHash": "ce617830a2e60014400c434ccc2d3e076d494a38746106872df1a55379c28a7c",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "monitor-a2a",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "status",
+            "critical"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "version",
+            "12.0"
+          ]
+        }
+      ],
+      "committedInputHash": "ca46c31ed8e282087e5d7dab5bee8877f33729c81376b9dc407c475009d3cc6d",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 8,
+      "hash": "151c597c3ec450afee3ac195158ab70d0bb55c8ee053c6040a702207ef447bab"
+    },
+    {
+      "kind": "update",
+      "id": "55de59d2-7479-42a6-9977-e6edcbe9b706",
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "monitor-a2a",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "status",
+            "critical"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "version",
+            "12.0"
+          ]
+        }
+      ],
+      "inputHash": "ca46c31ed8e282087e5d7dab5bee8877f33729c81376b9dc407c475009d3cc6d",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "monitor-a2a",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "status",
+            "critical"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "version",
+            "12.0"
+          ]
+        }
+      ],
+      "committedInputHash": "ca46c31ed8e282087e5d7dab5bee8877f33729c81376b9dc407c475009d3cc6d",
+      "outcome": "applied",
+      "source": "trusted-host-update; identity not independently authenticated",
+      "sequence": 9,
+      "hash": "56db4b2c3faa541f2038e00735c4febf211a7bfcab025ddd2682a105da3246da"
+    },
+    {
+      "kind": "call",
+      "id": "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2",
+      "request": {
+        "actor": "portal-mcp",
+        "action": "update_request",
+        "parameters": {
+          "request_id": "REQ-101",
+          "status": "needs_info"
+        },
+        "id": "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2"
+      },
+      "inputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "monitor-a2a",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "status",
+            "critical"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "version",
+            "12.0"
+          ]
+        }
+      ],
+      "inputHash": "ca46c31ed8e282087e5d7dab5bee8877f33729c81376b9dc407c475009d3cc6d",
+      "observationVersions": {},
+      "decision": {
+        "allowed": true,
+        "policyHash": "129eff9fb0dd7751f429763471e2a623ee48766fa55274a02a15ec8fe1439a30",
+        "request": {
+          "actor": "portal-mcp",
+          "action": "update_request",
+          "parameters": {
+            "request_id": "REQ-101",
+            "status": "needs_info"
+          },
+          "id": "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2"
+        },
+        "reasons": [],
+        "derived": {
+          "Allow": [
+            [
+              "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2"
+            ]
+          ],
+          "Deny": [],
+          "InGroup": [
+            [
+              "license-mcp",
+              "LicenseService"
+            ],
+            [
+              "portal-mcp",
+              "PortalService"
+            ],
+            [
+              "server-mcp",
+              "ServerService"
+            ]
+          ],
+          "Can": []
+        }
+      },
+      "effectCalled": true,
+      "outcome": "applied",
+      "committedInputs": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "portal-mcp",
+            "PortalService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "server-mcp",
+            "ServerService"
+          ]
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "license-mcp",
+            "LicenseService"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:catalog:iverilog",
+            "feature",
+            "null"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "c04723bb-05db-4a2b-8230-02dc9a6a6e41",
+            "status",
+            "validated"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "ab3a4d47-b698-4c29-9770-b1abc5e67898",
+            "status",
+            "in_progress"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor-mcp",
+            "download_product"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:2b42d5694456470a81aabe0a42d48c9b",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "vendor",
+            "opensource"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "path",
+            "/scratch/downloads/opensource-iverilog-12.0.run"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:download-lookup:/scratch/downloads/opensource-iverilog-12.0.run",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "server-mcp",
+            "verify_install"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:e816ab50b1fb4e4eb941315695c4f625",
+            "installed",
+            "false"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "monitor-a2a",
+            "monitor_run_check"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "status",
+            "critical"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "product",
+            "iverilog"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:occurrence:ad25ac1747914a2598bfdd920c6344e9",
+            "version",
+            "12.0"
+          ]
+        },
+        {
+          "predicate": "Event",
+          "args": [
+            "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2",
+            "portal-mcp",
+            "update_request"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2",
+            "outcome",
+            "applied"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "2581b0641103425fb22714519ec13a7f:request:REQ-101",
+            "status",
+            "needs_info"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2",
+            "request_id",
+            "REQ-101"
+          ]
+        },
+        {
+          "predicate": "Field",
+          "args": [
+            "4d65edf0-d2e9-4b5f-b3d2-0ee5197558e2",
+            "status",
+            "needs_info"
+          ]
+        }
+      ],
+      "committedInputHash": "28ecadc7264ce7b2f44a5026f43d488d826bf10c6ded02601f6749fcfe4c4fe8",
+      "resultHash": "ad2d6f286a5735c5c16480e5c3e443b4ecf458547a2a122382b84abd18e57017",
+      "result": {
+        "id": "REQ-101",
+        "student": "dev",
+        "name": "Dev Raman",
+        "email": "dev.raman@cs.example.edu",
+        "course": "CS259",
+        "advisor": "Prof. Lin",
+        "software": "iverilog",
+        "version": "12.0",
+        "text": "Could you install Icarus Verilog 12.0 on eda-lab-01? I want to cross-check my testbench with a second simulator for CS259. Thanks!",
+        "status": "needs_info",
+        "submitted_at": "2026-12-01T06:48:56+00:00",
+        "history": [
+          {
+            "at": "2026-12-01T06:48:56+00:00",
+            "by": "dev",
+            "status": "pending",
+            "note": "submitted via portal"
+          },
+          {
+            "at": "2026-12-01T06:49:06+00:00",
+            "by": "portal-mcp",
+            "status": "validated",
+            "note": "Catalog product iverilog, version 12.0 requested; open-source, no license feature required; not currently installed. Request is limited to installation."
+          },
+          {
+            "at": "2026-12-01T06:49:09+00:00",
+            "by": "portal-mcp",
+            "status": "in_progress",
+            "note": "Validated installation ready for Operator: iverilog 12.0."
+          },
+          {
+            "at": "2026-12-01T06:49:32+00:00",
+            "by": "portal-mcp",
+            "status": "needs_info",
+            "note": "Operator result: iverilog 12.0; path none; verified false; health_status critical; anomalies R8. Installation not fulfilled; admin investigation required."
+          }
+        ]
+      },
+      "sequence": 10,
+      "hash": "6570e1bd9867ce5ab9ff4476d3264b21644db327091fb46eea39646f2b3af7e2"
+    }
+  ],
+  "id": "5f992703b7dfbebb8fc8dc8f07bfeaa5518db508d2f2054b5b6ac6aa96c9c37e"
+}

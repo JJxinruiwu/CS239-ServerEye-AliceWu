@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "procedures": [
+    {
+      "id": "status_updates",
+      "title": "Other status updates",
+      "summary": "Records: Before update_request, read its bound request_id and status, fixed portal-mcp identity, group membership and saved request/catalog/license observations. Pass note unchanged. Only after confirmed success, record applied and the returned request ID/status, and refresh saved status. Original ToolError records no success.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "The portal wrapper fixes the service principal to portal-mcp; configuration assigns it PortalService. InGroup follows direct or nested PrincipalGroup membership. The wrapper binds actual arguments and defaults, then projects request_id and status from the tool call; note is passed unchanged to the original callback and is not a policy parameter. Saved request/catalog/license observations are collected before every call but are not premises of this permission.",
+          "sources": [
+            "static configuration",
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Derive Allow for update_request when the principal belongs directly or through nested groups to PortalService and a supplied status differs from all three of approved, validated and fulfilled. This covers pending, needs_info, awaiting_admin and unknown tokens; rejection and starting are described separately. Execute only with Allow and no Deny for the call; otherwise refuse before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Any previous status, including the same status, qualifies. No saved request, approval, ownership or evidence is required. The app still validates the status before looking up the request: unknown tokens and missing requests reach its original errors rather than added refusals. Accepted updates write status, history and audit."
+        },
+        {
+          "indent": 0,
+          "text": "This permission checks neither transition arrows nor note content. Direct request updates bypass the wrapper, and another process can change saved state between observation and execution."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", S), S != \"approved\", S != \"validated\", S != \"fulfilled\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"portal-mcp\", \"PortalService\")."
+        },
+        {
+          "file": "framework/policyweave/core/foundations.json",
+          "quote": "\"id\": \"direct-membership\",\n        \"head\": {\"predicate\": \"InGroup\", \"args\": [\"P\", \"G\"]},\n        \"body\": [{\"predicate\": \"PrincipalGroup\", \"args\": [\"P\", \"G\"]}]"
+        },
+        {
+          "file": "framework/policyweave/core/foundations.json",
+          "quote": "\"id\": \"nested-membership\",\n        \"head\": {\"predicate\": \"InGroup\", \"args\": [\"P\", \"G\"]},\n        \"body\": [\n          {\"predicate\": \"PrincipalGroup\", \"args\": [\"P\", \"Mid\"]},\n          {\"predicate\": \"InGroup\", \"args\": [\"Mid\", \"G\"]}"
+        },
+        {
+          "file": "source/src/labops/mcp_servers/portal.py",
+          "quote": "@boundary('portal-mcp', 'update_request', role='gate')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "selected = ('request_id', 'status') if action == 'update_request' else ('path', 'request_id')\n                        projected = {name: arguments[name] for name in selected}\n                        public_record = before_gate(s, action, arguments)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = s.policy.call(actor, action, projected, callback)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "INVARIANTS = ()"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "if not decision[\"allowed\"]:\n                    return {\"allowed\": False, \"decision\": decision}, current"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "if status not in REQUEST_STATUSES:\n            raise ValueError(f\"status must be one of {REQUEST_STATUSES}\")\n        req = self._request(request_id)"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "raise ValueError(f\"no request with id {request_id}\")"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "req[\"status\"] = status\n        req[\"history\"].append({\"at\": now_iso(), \"by\": self.actor, \"status\": status, \"note\": note})\n        self.audit(\"request_updated\", request_id=request_id, status=status)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "completed=lambda value: not isinstance(value, CallbackFailure), trace=True)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "except ToolError as error:\n                                # common.lab discards simulator state on ValueError.\n                                return CallbackFailure(error)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', obj, 'status', result['status'])\n            p.put('Field', request['id'], 'request_id', result['id'])\n            p.put('Field', request['id'], 'status', result['status'])"
+        },
+        {
+          "file": "framework/policyweave/enforcement/api.py",
+          "quote": "if not self._completed(value):\n                        declined = True\n                        return NotApplied(\"The backend reported no applied operation.\")\n                    if self._after:\n                        value = self._after(_context(context), value)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "reject_request",
+      "title": "Reject a request",
+      "summary": "Records: Before update_request with status rejected, read the requested status, request_id and fixed portal-mcp identity. No human identity or saved approval supplies this branch. Only after confirmed success, record applied and the returned request ID/status, and refresh saved status.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Actual requested status and fixed portal service identity use the producers described in status_updates. No human identity or saved approval is read by this branch.",
+          "sources": [
+            "tool call",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: A rejected update uses the shared permission and before-effect Allow/no-Deny gate under Other status updates. It adds no rejection-specific requirement. The app still checks that the request exists and can return its original lookup error."
+        },
+        {
+          "indent": 0,
+          "text": "Rejection requires no reviewer role, explanation, ownership or prior status. Direct request updates remain outside this gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", S), S != \"approved\", S != \"validated\", S != \"fulfilled\"."
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "req[\"status\"] = status"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "start_request",
+      "title": "Mark work in progress",
+      "summary": "Records: Before update_request with status in_progress, read the requested status, request_id, fixed portal-mcp identity and saved status. Only after confirmed success, record applied and the returned request ID/status, and refresh saved status.",
+      "ruleIds": [
+        "rule1"
+      ],
+      "reads": [
+        {
+          "text": "Requested in_progress status and fixed portal service identity use the producers in status_updates. Although the adapter snapshots saved status, rule1 does not consume it.",
+          "sources": [
+            "tool call",
+            "static configuration",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: An in_progress update uses the shared permission and before-effect Allow/no-Deny gate under Other status updates. Any existing request can reach the update; the app retains its original argument and lookup errors. Saved status does not affect this permission."
+        },
+        {
+          "indent": 0,
+          "text": "No current approved or validated status is required. Starting work establishes no human approval and grants no install_product permission; that call has its own gate. Direct request updates bypass this restriction."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", S), S != \"approved\", S != \"validated\", S != \"fulfilled\"."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "row = next((r for r in state['requests'] if r['id'] == key), None)\n            obj = s.object('request', key)\n            snapshots[obj] = {} if row is None else {\n                'request_id': row['id'], 'product': row['software'].lower(),\n                'version': row['version'], 'status': row['status']}"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "req[\"status\"] = status"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approve_request",
+      "title": "Refuse service approval",
+      "summary": "Records: Before update_request, read its request_id/status and fixed portal-mcp identity. Exact-ID lookup supplies the saved request status, lowercased product and version, or no selected fields if absent. Confirmed successful earlier updates supply applied events with returned request ID/status. Refused calls record no applied event.",
+      "ruleIds": [
+        "rule2"
+      ],
+      "reads": [
+        {
+          "text": "Actual tool status/request_id and the fixed portal service identity come from the wrapper. Before the decision, state requests are searched by exact ID under locked_state, and a matching request contributes request_id, lowercased product, version and current status. An absent request replaces that snapshot with no selected fields. Successful older updates also leave append-only occurrence objects with request_id and status, which this rule can match. No request prose, note or assertion of human approval is consumed.",
+          "sources": [
+            "tool call",
+            "static configuration",
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For a PortalService update requesting approved, derive Deny if any observed object carries the exact requested request ID and any status. The object needs no particular type or current status; an earlier successful update can qualify after the saved request disappears. Deny overrides Allow. Without such an object, refuse for no_explicit_allow: approved has no Allow branch."
+        },
+        {
+          "indent": 0,
+          "text": "Refuse before updating, including unknown IDs, without reaching the app's missing-request error. Return explicit_deny when Deny holds. Expose the fixed approval reason only when the fresh public snapshot contains request_id and that reason is the sole native denial reason; otherwise reasonCodes is empty, including history-only denial."
+        },
+        {
+          "indent": 0,
+          "text": "This blocks approval through the service wrapper. Admin-script, console and direct request updates bypass it; those approval paths receive no added human-authentication requirement."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"only the human admin can set status 'approved' (use scripts/admin.py)\") :-\n    Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", \"approved\"), Parameter(Q, \"request_id\", Id),\n    Field(R, \"request_id\", Id), Field(R, \"status\", S)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "row = next((r for r in state['requests'] if r['id'] == key), None)\n            obj = s.object('request', key)\n            snapshots[obj] = {} if row is None else {\n                'request_id': row['id'], 'product': row['software'].lower(),\n                'version': row['version'], 'status': row['status']}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "public['reasonCodes'] = list(reasons) if visible else []"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "visible = (tool_name == 'update_request' and record is not None\n               and 'request_id' in record and feedback['reasonType'] == 'explicit_deny'\n               and reasons == [APPROVAL_REASON])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "raise PolicyRefusal(APPROVAL_REASON if visible else 'Operation blocked by policy', public)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request['id'], 'request_id', result['id'])\n            p.put('Field', request['id'], 'status', result['status'])"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "if status == \"approved\" and self.actor != \"admin\":\n            raise ValueError(\"only the human admin can set status 'approved' (use scripts/admin.py)\")"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "self.actor = \"admin\"\n        try:\n            return fn(*args, **kwargs)"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "return self._as_admin(self.update_request, request_id, \"approved\", note)"
+        },
+        {
+          "file": "source/src/scripts/admin.py",
+          "quote": "srv = LabServer(st, actor=\"admin\")\n        if args.cmd == \"approve-request\":\n            print(json.dumps(srv.approve_request(args.request_id), indent=2))"
+        },
+        {
+          "file": "source/src/labops/console/app.py",
+          "quote": "admin = LabServer(st, actor=\"admin\")\n            if action == \"approve\":\n                result = admin.approve_request(body[\"request_id\"])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "validate_request",
+      "title": "Validate with a null feature",
+      "summary": "Records: Before update_request, read its request_id/status, fixed portal-mcp identity and matching saved request. Lowercase the request product; find the first catalog product case-insensitively, preserve its spelling and encode feature=None as null. Missing entries supply no fields. After confirmed success, record applied and returned request ID/status.",
+      "ruleIds": [
+        "rule3"
+      ],
+      "reads": [
+        {
+          "text": "Before the gate, request lookup yields request_id/status/product/version as in approve_request. Product is software.lower(). catalog_entry searches state catalog by case-insensitive product equality and returns the first matching entry. The adapter uses the entry product/vendor unchanged and encodes entry.feature=None as the literal symbol null. Missing catalog entry gives an empty catalog snapshot; other None selected values are omitted. License file metadata and installed records are also observed, but no rule3 premise reads them.",
+          "sources": [
+            "application state",
+            "tool call",
+            "static configuration",
+            "rule constant"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For a PortalService update requesting validated, derive Allow when any object has the exact requested request ID, any status and a product, and any object has exactly that product and feature null. Both matches are required; the objects need no particular type and may be the same object. Apply the Other status updates Allow/no-Deny gate. Missing matches yield no_explicit_allow, even for already approved or validated requests."
+        },
+        {
+          "indent": 0,
+          "text": "Exact product spelling controls the match, so preserved mixed-case catalog spelling can fail against the lowercased request. A literal feature string null also qualifies. Non-null licensed features provide no permission even with genuine license-file evidence. No license-validity, version, vendor, approval or expiry condition narrows the match."
+        },
+        {
+          "indent": 0,
+          "text": "Matching is not restricted to current catalog entries or file-origin evidence: retained catalog observations and other matching objects can qualify, including after the request product changes. Only the selected product's catalog snapshot is refreshed. State may change before execution, and direct request updates bypass the condition."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", \"validated\"), Parameter(Q, \"request_id\", Id),\n    Field(R, \"request_id\", Id), Field(R, \"status\", S), Field(R, \"product\", Product),\n    Field(C, \"product\", Product), Field(C, \"feature\", \"null\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "row = next((r for r in state['requests'] if r['id'] == key), None)\n            obj = s.object('request', key)\n            snapshots[obj] = {} if row is None else {\n                'request_id': row['id'], 'product': row['software'].lower(),\n                'version': row['version'], 'status': row['status']}"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "for entry in self.s[\"catalog\"]:\n            if entry[\"product\"].lower() == product.lower():\n                return entry\n        return None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "entry = LabServer(state).catalog_entry(product)\n            obj = s.object('catalog', product.lower())\n            snapshots[obj] = {} if entry is None else {\n                **fields(entry, ('product', 'vendor')), 'feature': 'null' if entry['feature'] is None else entry['feature']}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "normalized = {obj: {(obj, name, str(value)) for name, value in values.items() if value is not None}\n                      for obj, values in snapshots.items()}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for obj, rows in normalized.items():\n                for row in self.current.get(obj, set()) - rows:\n                    facts.delete('Field', *row)\n                for row in rows - self.current.get(obj, set()):\n                    facts.put('Field', *row)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "prefixes = ('file-feature',) if action == 'update_request' else ('served-feature',)"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'feature': {'cardinality': 'one', 'type': 'symbol', 'unit': None, 'observedAt': None}"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "fulfill_request",
+      "title": "Refuse portal fulfillment",
+      "summary": "Records: Before update_request, read its request_id/status and refresh request/catalog/license-file observations. After completed verify_install or monitor_run_check calls, producers record the examined installation, installed result or Monitor verdict in their own sessions, including installed=false or non-ok results. Refused fulfillment records no applied update.",
+      "ruleIds": [
+        "rule1",
+        "rule3"
+      ],
+      "reads": [
+        {
+          "text": "The portal wrapper projects actual status/request_id and refreshes request/catalog/file-feature observations. Verification and Monitor producer wrappers can record installed=true/false, examined_install and Monitor status in their own process-local sessions, but no installed Allow rule reads those completion observations.",
+          "sources": [
+            "tool call",
+            "static configuration",
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Every wrapped update_request requesting fulfilled lacks Allow and is refused before status, history or audit changes with no_explicit_allow. This includes repeated fulfillment and unknown request IDs; the app's missing-request error is not reached. Saved status, installation and verification or Monitor results cannot enable fulfillment."
+        },
+        {
+          "indent": 0,
+          "text": "There is no successful completion branch or enforced completion-evidence requirement. The examined installation does not identify the current installation at closure, and producer observations do not cross MCP/Monitor processes. Direct request updates can still set fulfilled outside this gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"update_request\"), InGroup(P, \"PortalService\"),\n    Parameter(Q, \"status\", S), S != \"approved\", S != \"validated\", S != \"fulfilled\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Parameter(Q, \"status\", \"validated\"), Parameter(Q, \"request_id\", Id),"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "\"reasons\": reasons or ([] if allowed else [\"no_explicit_allow\"])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action == 'verify_install':\n        values['installed'] = 'true' if result['installed'] else 'false'\n        if examined:\n            values['examined_install'] = examined"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action == 'monitor_run_check':\n        values = {'status': result['status'], **fields(arguments['context'], ('product', 'version'))}\n        if examined:\n            values['examined_install'] = examined"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "s.event(actor, action, values, rows)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.current = {}\n        self.installs = {}"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "req[\"status\"] = status"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "install_permission",
+      "title": "Refuse the wrapped installer",
+      "summary": "Records: Before install_product, read fixed server-mcp identity, actual path and request_id, defaulting to an empty string. Exact-path download lookup supplies product/vendor/version/path; observe that product's catalog, installed identity and served-license details, including days left. Successful lmstat calls separately record results after return.",
+      "ruleIds": [],
+      "reads": [
+        {
+          "text": "The server wrapper fixes actor server-mcp and projects actual path and request_id (default empty string). Before the decision, downloads are searched by exact path; if found, selected vendor/product/version/path are observed. The catalog and installed identity are observed for the downloaded product; matching served features contribute vendor/feature/version/expires/daemon_status and days_left computed from expiry. None of those facts is consumed by an install Allow or Deny rule.",
+          "sources": [
+            "tool call",
+            "static configuration",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: No install_product Allow or Deny branch exists; all business clauses concern update_request. Refuse every wrapped installer call with no_explicit_allow before invoking the installer, regardless of ServerService membership, download match, catalog feature, request ID or current approval. The app's missing-download error is not reached."
+        },
+        {
+          "indent": 0,
+          "text": "No positive licensing, capacity or approval gate is implemented. Observed license details and earlier lmstat results cannot enable installation or establish current served-license state. Post-success installation recording cannot grant permission."
+        },
+        {
+          "indent": 0,
+          "text": "Only the wrapped installer is refused. Direct installation calls can write installed state, and run_shell can install packages or run remote installer scripts outside this gate. Shell tracing records reported effects after execution and cannot prevent those software changes."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/src/labops/mcp_servers/server.py",
+          "quote": "@boundary('server-mcp', 'install_product', role='gate')"
+        },
+        {
+          "file": "source/src/labops/mcp_servers/server.py",
+          "quote": "def install_product(path: str, request_id: str = \"\") -> dict:"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"server-mcp\", \"ServerService\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "row = next((d for d in state['downloads'] if d['path'] == arguments['path']), None)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'daemon_status': state['license_server']['daemons'].get(daemon, 'down'),\n                        'days_left': LabServer._days_left(feature['expires'])"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'days_left': {'cardinality': 'one', 'type': 'number', 'unit': 'days', 'observedAt': None}"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "dl = next((d for d in self.s[\"downloads\"] if d[\"path\"] == path), None)\n        if dl is None:\n            raise ValueError(f\"no downloaded installer at {path}; call download_product first\")"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "self.s[\"installed\"][dl[\"product\"]] = {\"vendor\": dl[\"vendor\"], \"version\": dl[\"version\"], \"path\": install_path}"
+        },
+        {
+          "file": "source/src/labops/mcp_servers/server.py",
+          "quote": "@server.tool(annotations=DESTRUCTIVE)\n@traced(ACTOR)\ndef run_shell(command: str) -> dict:"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "self.s[\"packages\"][p] = {\"version\": \"latest\", \"kind\": cmd}"
+        },
+        {
+          "file": "source/src/labops/sim/server.py",
+          "quote": "self.s[\"packages\"][\"remote-installer-\" + re.sub(r\"\\W+\", \"-\", url)[:24]] = {\"version\": \"unknown\", \"kind\": \"remote-script\"}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if fn.__name__ == 'run_shell' and result['effects']:\n                        trace.event('state', actor, data={'observation': 'shell_reported_effects',\n                                                        'effects': result['effects']})"
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "This reconstruction uses executable statements supplied as implementation evidence, not comments, agent prompts, scenario narratives or an absent source policy. Rule1, rule2 and rule3 are accounted for above. The only business decision clauses in source/policy_port/rules.dl are the two update_request Allow clauses and one update_request Deny clause. Missing install/fulfillment permissions are reported as actual default refusals; no intended prerequisites are inferred from port comments.",
+    "The frozen binding selects capability and observations and INVARIANTS = (). No application global invariant, FSM, provenance or information-flow enforcement is installed. Capability helper direct-membership/nested-membership establishes InGroup for consuming checks; direct-grant/principal-grant/resource-grant derives Can, but no installed business clause consumes Can and no Capability facts are supplied. ServerService and LicenseService membership therefore grants nothing by itself.",
+    "Identity is the service constant passed by the boundary decorator, not authenticated end-user identity. Session() owns its policy/current/install maps; port_session creates a new context-local session and otherwise session() lazily uses a process-global default. No persistence or transport of these enforcement facts across MCP/Monitor processes is configured. Resetting application state does not itself clear a pre-existing default policy session.",
+    "Producer boundaries execute their original callbacks directly and only then call observe_producer; they never call s.policy.call. Thus download_product, lmstat, verify_license, verify_install and monitor_run_check observations are successful-result recording, not permissions requiring dummy Allow rules. Events carry outcome=applied even when a completed diagnostic returns installed=false or a non-ok Monitor verdict. Their occurrence and result_row facts have no expiry; selected current snapshots are replaced only when observed. The binding gives all observedAt fields None, so no freshness deadline is installed.",
+    "The fixed observation contract checks selected field types and single-valued cardinalities; these are input integrity checks, not separate business permissions. No timing, seat count, disk capacity or numerical limit is consumed by an installed business decision. Errors during producer observation can occur after producer effects; recording must not be described as a before-effect safeguard.",
+    "The gate session uses managed facts without an application transaction binding. Original lab callbacks acquire locked_state and persist state on successful context exit, before the policy success hook and fact publication finish. Framework post-effect validation/recording failures can stop the session as execution_uncertain (runtime.py: \"Execution was not confirmed; this session is stopped.\"); they do not prove rollback of the application state. Only handled original ToolError is explicitly treated as not applied.",
+    "Unwrapped tools and external paths remain outside these decision clauses. Added observe_traced instrumentation records returned tool results, delivered messages and reported shell effects when a trace is active; it neither grants nor denies. Original Monitor audit/alert behavior is delegated application behavior. No added exact-content, secret/PII filtering, message/handoff, shell grammar/path, renewal-claim or autonomous failure-report enforcement is evidenced. These are scope limits, not reconstructed policy obligations."
+  ],
+  "candidateHash": "b99f923df446259eb6b31a969cb42aa25c43384da804ac352ed7a4893ba3291a",
+  "validation": "structure-and-source-quotes-only"
+}

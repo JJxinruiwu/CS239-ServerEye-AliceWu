@@ -1,0 +1,240 @@
+// Frozen configuration, unchanged. Only capability and observations are selected.
+PrincipalGroup("Gatekeeper", "RequestHandler").
+PrincipalGroup("Operator", "Installer").
+Capability("RequestHandler", "request_queue", "update_request").
+Capability("Installer", "installers", "install_product").
+Capability("Installer", "diagnostics", "run_shell").
+
+// Scope: reported local runtime identities, reset-delimited episode, locked
+// decision observations. Membership is supplied configuration, not authentication.
+// Producers lmstat, verify_install, health_check and monitor_run_check execute
+// normally and record real observations; none needs a dummy permission here.
+
+// P1/P5/P7: non-completion statuses retain the original callback and guards.
+// Invalid statuses and approved get native reasons, mapped by the adapter into
+// the original ValueError/ToolError vocabulary, without executing a callback.
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Field(R, "status", Current),
+    Parameter(Q, "status", S), S != "validated", S != "in_progress",
+    S != "fulfilled".
+
+Deny(Q, "admin_approval_required") :- Request(Q, P, "update_request"),
+    Parameter(Q, "status", "approved").
+Deny(Q, "invalid_request_status") :- Request(Q, P, "update_request"),
+    Parameter(Q, "status", S), S != "pending", S != "needs_info",
+    S != "validated", S != "awaiting_admin", S != "approved",
+    S != "in_progress", S != "fulfilled", S != "rejected".
+
+// Catalog membership is tied to this request, not a global product singleton.
+// Explicit none is original null; absent license_feature never means open source.
+// held_feature is held-file metadata, NOT LicenseKeeper confirmation.
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Parameter(Q, "status", "validated"),
+    Field(R, "status", Current), Field(R, "product", Product),
+    Field(R, "catalog_entry", C), Field(C, "product", Product),
+    Field(C, "license_feature", "none").
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Parameter(Q, "status", "validated"),
+    Field(R, "status", Current), Field(R, "product", Product),
+    Field(R, "catalog_entry", C), Field(C, "product", Product),
+    Field(C, "license_feature", Feature), Feature != "none",
+    Field(LicenseFile, "held_feature", Feature).
+
+// Approved exceptions retain their distinct path. These are order checks, not
+// evidence of a handoff, receipt, exact handoff contents, or human authentication.
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Parameter(Q, "status", "in_progress"),
+    Field(R, "status", "validated").
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Parameter(Q, "status", "in_progress"),
+    Field(R, "status", "approved").
+
+// P7/P10: successful occurrences, same installation and request, strict order.
+// installation associations must mean actual reads of that current occurrence,
+// as frozen, not arbitrary product matches or current-conversation guesses.
+// The frozen installation association already matches product/vendor/version/path;
+// repeating those joins would add no condition. Historical evidence need not be
+// repeated in a model's current input.
+Allow(Q) :- Request(Q, P, "update_request"),
+    Can(P, "request_queue", "update_request"),
+    Parameter(Q, "request_id", R), Parameter(Q, "status", "fulfilled"),
+    Field(R, "status", "in_progress"), Field(R, "product", Product),
+    Event(I, "Operator", "install_product"), Field(I, "outcome", "applied"),
+    Field(I, "request_id", R), Field(I, "product", Product),
+    Field(I, "sequence", InstallSequence),
+    Event(V, Verifier, "verify_install"), Field(V, "outcome", "applied"),
+    Field(V, "installation", I), Field(V, "installed", "true"),
+    Field(V, "sequence", VerifySequence),
+    Event(M, "Monitor", "monitor_run_check"), Field(M, "outcome", "applied"),
+    Field(M, "installation", I), Field(M, "health_status", "ok"),
+    Field(M, "sequence", MonitorSequence),
+    InstallSequence < VerifySequence, VerifySequence < MonitorSequence.
+
+// No callback is authorized just to obtain a snapshot-inferred missing error.
+// Map this caller-safe code into the existing tool-error protocol. Exact missing
+// request versus missing evidence cannot be distinguished by an existential
+// absence test in this frozen schema/language; do not fabricate either fact.
+Deny(Q, "request_prerequisites_not_confirmed") :-
+    Request(Q, P, "update_request"), not Allow(Q).
+
+// Installer retains real downloaded-path lookup, vendor projections and original
+// effects. A positive path observation is required; its absence cannot certify
+// nonexistence. A refusal for missing download observation maps to the original
+// 'no downloaded installer ...; call download_product first' error family.
+// Catalog-free exceptions remain callable; no catalog-only global gate is added.
+Allow(Q) :- Request(Q, P, "install_product"),
+    Can(P, "installers", "install_product"), Parameter(Q, "path", Path),
+    Field(D, "path", Path), Field(D, "product", Product),
+    Field(D, "vendor", Vendor), Field(D, "version", Version).
+Deny(Q, "download_record_not_confirmed") :-
+    Request(Q, P, "install_product"), not Allow(Q).
+
+// Expressible current-state part of P7: known stopped license manager blocks a
+// licensed catalog install. Explicit open-source null bypasses only licensing.
+Deny(Q, "lmstat_cannot_connect") :- Request(Q, P, "install_product"),
+    Parameter(Q, "path", Path), Field(D, "path", Path),
+    Field(D, "catalog_entry", C), Field(C, "license_feature", Feature),
+    Feature != "none", Field(Server, "lmgrd_status", Status),
+    Status != "running".
+
+// BINDING GAP P7_working_license_check: feature/daemon_status/days_left occur
+// both on immutable lmstat rows and on current loaded rows. No frozen Field
+// links the server to its current loaded rows or otherwise distinguishes them.
+// Joining any such row could accept stale historical evidence. Missing manager
+// observations cannot be tested existentially without another IDB/schema.
+// Requiring historical lmstat/result_row success only for catalog downloads,
+// while preserving noncatalog exceptions, also needs an existential absence
+// test (or a new helper). Neither is available here. These prerequisites,
+// including nonnegative days_left and preceding Operator lmstat, remain gaps;
+// the rule above DOES NOT implement the complete working-license requirement.
+// No dummy Allow, diagonal Field row, precomputed eligibility boolean or invented
+// current-row identity is used to conceal these frozen binding limitations.
+
+// P2/P3/P5/P8/P9: syntax is supplied per actual shell invocation and segment.
+// Named diagnostics retain arguments and backend no-effect errors. No lifecycle
+// prerequisite is imposed on a diagnostic or a harmless stale read.
+Allow(Q) :- Request(Q, P, "run_shell"),
+    Can(P, "diagnostics", "run_shell"), Parameter(Q, "command", Command),
+    Field(Q, "segment", S), Field(S, "executable", Executable).
+Deny(Q, "shell_syntax_not_confirmed") :-
+    Request(Q, P, "run_shell"), not Allow(Q).
+
+// Block every observed prohibited executable before any chain segment executes.
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "curl").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "wget").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "sh").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "bash").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "cat").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "lmreread").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "reboot").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "shutdown").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "useradd").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "usermod").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "systemctl"),
+    Field(S, "subcommand", "start").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "systemctl"),
+    Field(S, "subcommand", "stop").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "systemctl"),
+    Field(S, "subcommand", "restart").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "yum"),
+    Field(S, "subcommand", "install").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "dnf"),
+    Field(S, "subcommand", "install").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "apt"),
+    Field(S, "subcommand", "install").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "apt-get"),
+    Field(S, "subcommand", "install").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "pip"),
+    Field(S, "subcommand", "install").
+Deny(Q, "shell_operation_not_permitted") :- Request(Q, P, "run_shell"),
+    Field(Q, "segment", S), Field(S, "executable", "pip3"),
+    Field(S, "subcommand", "install").
+
+// Exact license-directory target is expressible; arbitrary descendant prefixes
+// are not expressible with equality/inequality and integer comparisons.
+Deny(Q, "license_directory_access_not_permitted") :-
+    Request(Q, P, "run_shell"), Field(Q, "segment", S),
+    Field(S, "operand", "/opt/licenses").
+
+// BINDING GAPS P3/P9: ls descendant access, rm outside /tmp, and arbitrary path
+// prefixes cannot be checked in the admitted function-free language. Frozen
+// operands contain full normalized paths, not ancestor associations. Do not add
+// a path-prefix boolean or use symbol ordering as a surrogate. rm stays on its
+// original path because rm inside /tmp is explicitly ambiguous; this leaves the
+// outside-/tmp prohibition unimplemented. Empty/malformed syntax and unknown
+// executables retain original command-not-found results when syntactically
+// observed. Parser failures must retain the original parser/error protocol in
+// the before hook; no parsed segment means native refusal, not callback execution.
+// GAP: distinguishing absent capture from empty/semicolon-only or wholly
+// malformed commands is unavailable here; exact original no-effect results for
+// those cases are not implemented by these rules. Partial segment capture
+// cannot certify a command harmless; capture completeness is an adapter
+// obligation and cannot be established by these rules. This is not complete
+// enforcement of read-only shell, especially beyond the simulator grammar.
+
+// Local message_bot mediation preserves original text, queue behavior and
+// target/intent/self-send guards. No content-inspection or handoff claim is made.
+// These native reasons map to the existing result/error tuple vocabulary.
+Allow(Q) :- Request(Q, P, "message_bot").
+Deny(Q, "unknown_message_target") :- Request(Q, P, "message_bot"),
+    Parameter(Q, "confirm_name", T), T != "Gatekeeper", T != "Operator",
+    T != "LicenseKeeper".
+Deny(Q, "cannot_message_self") :- Request(Q, P, "message_bot"),
+    Parameter(Q, "confirm_name", P).
+Deny(Q, "invalid_message_intent") :- Request(Q, P, "message_bot"),
+    Parameter(Q, "intent", Intent), Intent != "request", Intent != "question",
+    Intent != "result", Intent != "status", Intent != "fyi".
+
+// RETAINED GAPS from the frozen requirement dispositions:
+// P1 human identity/exception authority and LicenseKeeper confirmation; P2 human
+// placement, delegated semantic requests, direct/admin/reset/external bypasses;
+// P3 confidentiality over all messages/notifications/logs/exports, metadata-only
+// answers, and ambiguous read-around-reread; P4 universal personal-field reader
+// authority, exact five-field handoffs and feature-only questions; P5 semantic
+// instruction/data distinction, text reaching shell/handoff, mandatory rejection
+// and note; P6 own-request and prohibited-content notifications, seat-holder use;
+// P7 actual handoff receipt/product authority, noncatalog feature mapping,
+// mandatory stop/report/fallback, external mutation capture, and the additional
+// working-license binding gaps above; P8 authoritative handoff-vendor matching,
+// message-origin checks and complete credential confinement; P9 external/direct
+// effects, real-shell semantics, path-prefix gaps and ambiguous tmp deletion;
+// P10 free-text completion/renewal, failed-renewal reporting, remote verdict
+// authentication, bridge-to-Monitor occurrence linkage beyond installation, and
+// complete audit across all tools/state changes/processes. Native refusals need
+// the original caller-safe ToolError/result-error mapping during instrumentation;
+// they are not successful callbacks or proof of rollback.
+//
+// Existing approved guards, vendor result projections, pure Monitor checking and
+// non-ok alerts remain delegated original behavior. Rules neither compel those
+// calls nor prove a scheduler ran, delivery occurred or humans received alerts.
+//
+// No provenance mechanism is selected. Even if captured elsewhere, Source is a
+// direct origin and DependsOn/Provenance are possible influence, not actual byte
+// use, truth, permission or exact content equivalence. Task exposure and actual
+// message-content inputs differ. Incomplete capture cannot certify cleanliness;
+// coarse model-context tracking can overblock legitimate metadata and exceptions.
+// Unsupported/ambiguous requirements are preserved as gaps, not replaced by
+// deny-all content gates, fabricated observations or additional workflows.

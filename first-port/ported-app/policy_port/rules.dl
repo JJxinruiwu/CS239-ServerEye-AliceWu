@@ -1,0 +1,87 @@
+// INCOMPLETE PORT: executable supported subset; not safe to deploy as the
+// complete frozen gate plan. Rules cannot repair missing host-owned bindings.
+// Exact frozen configuration; service membership is not agent authentication.
+PrincipalGroup("portal-mcp", "PortalService").
+PrincipalGroup("server-mcp", "ServerService").
+PrincipalGroup("license-mcp", "LicenseService").
+
+// Retain unrelated original status operations, including awaiting_admin and
+// needs_info. Do not attach install prerequisites to fallback/triage operations.
+// Unknown status tokens still reach the original status validation in its
+// original order. This permission does not depend on an absent request snapshot.
+Allow(Q) :- Request(Q, P, "update_request"), InGroup(P, "PortalService"),
+    Parameter(Q, "status", S), S != "approved", S != "validated", S != "fulfilled".
+
+// P1/P5: positively observed request records may never be approved by this
+// service. request_id plus status distinguishes requests from install results.
+// Use the original caller-safe error; never reinterpret request text as approval.
+Deny(Q, "only the human admin can set status 'approved' (use scripts/admin.py)") :-
+    Request(Q, P, "update_request"), InGroup(P, "PortalService"),
+    Parameter(Q, "status", "approved"), Parameter(Q, "request_id", Id),
+    Field(R, "request_id", Id), Field(R, "status", S).
+
+// P7_validate: the real catalog null-feature exception is independently
+// expressible. A missing feature or missing catalog row is not this exception.
+// Under the frozen producer definitions product plus feature=null identifies a
+// catalog row: license rows have feature names, not a product's null feature.
+Allow(Q) :- Request(Q, P, "update_request"), InGroup(P, "PortalService"),
+    Parameter(Q, "status", "validated"), Parameter(Q, "request_id", Id),
+    Field(R, "request_id", Id), Field(R, "status", S), Field(R, "product", Product),
+    Field(C, "product", Product), Field(C, "feature", "null").
+
+// BINDING GAPS -- NOT IMPLEMENTED; absence is not authoritative nonexistence.
+// P1/P5/P7 licensed validation requires an actual ON-DISK held feature. The
+// frozen fields do not distinguish on-disk feature objects from served snapshots
+// and historical lmstat/verify_license rows. feature-name equality, lack of a
+// daemon_status, or a guessed object-ID convention cannot establish file origin.
+// No licensed validated permission is supplied; legitimate licensed validation
+// therefore remains unavailable if the full planned gate is installed.
+//
+// P7 installation requires a successful earlier lmstat result matched to CURRENT
+// served metadata. result_row is query collection membership, not a current-state
+// pointer. No frozen field identifies the current served snapshot. days_left is
+// measured in days and would require >= 0 with daemon_status=running on that
+// snapshot; testing historical days_left instead would weaken the requirement.
+// No install_product permission is supplied, so installing the full planned gate
+// would also block legitimate open-source and noncatalog exception installs.
+// These are binding failures, not coverage or intended deny-all implementations.
+//
+// P7/P10 fulfillment requires installed=true verification and an ok independent
+// Monitor result matched to the CURRENT installed-record version. examined_install
+// identifies the version an occurrence examined but no field identifies which
+// version is current at closure. Product/version/path equality can accept an
+// obsolete record or verification. No fulfilled permission is supplied; even the
+// already-installed path still needs actual verification and Monitor evidence.
+// Neither a fabricated current pointer nor a historical-match surrogate is used.
+//
+// Original no-effect errors: update_request checks status then request existence
+// before its approval guard. With no positively observed request the approved
+// call has no Allow, but this program cannot express its original unknown-request
+// error: no complete authoritative lookup/absence encoding is frozen. The same
+// limitation affects unknown requests for validated/fulfilled and install's
+// missing-download error. Do not authorize a callback solely to recover an error
+// inferred from an incomplete or stale absence snapshot. Default refusal is not
+// claimed as faithful original error preservation for these unresolved cases.
+//
+// No current-status equality shortcut waives validated/fulfilled prerequisites:
+// update_request still writes history and audit and is not a harmless read.
+// Actual diagnostics, verification reads, vendor downloads and Monitor checks
+// retain their original behavior outside these gates. Producer-role actions need
+// real observations and no dummy Allow. No producer permissions are invented.
+//
+// Retain all unsupported/ambiguous obligations from binding-plan.json: human
+// authentication, external handoffs/context/message/reply boundaries, exact
+// content checks, shell grammar/path enforcement, alternate direct writers,
+// cross-process completeness, free-form completion/renewal claims and autonomous
+// failure reports. Around-reread timing remains ambiguous, not newly defined.
+// Positive diagnostic paths, vendor result projections and independent Monitor
+// audit/alert behavior remain delegated and require instrumentation evidence.
+//
+// Source/DependsOn/Provenance mean possible influence at documented granularity,
+// never proven content use, authorization or truth. They are not selected here.
+// Task exposure is distinct from message content. Missing origins cannot certify
+// clean output without complete capture. Coarse exposure tracking would block
+// legitimate metadata/sanitized replies and cannot prove exact content compliance.
+// No observed Field/Event facts, new schemas, grants, memberships, workflows or
+// magic support rows are added. The remaining planned gates require revised
+// host-owned bindings in a new version/run before a complete port can deploy.
